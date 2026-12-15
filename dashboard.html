@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logzz — Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Logzz<span>01</span></a>
+            <div class="nav-links" id="nav-links"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <div>
+                <h1>Dashboard <span style="color: var(--gray); font-weight: 400;">| Bem-vindo, <span id="usuario-nome"></span></span></h1>
+                <p style="color: var(--gray); font-size: 0.9rem; margin-top: 0.25rem;">
+                    <span id="usuario-tipo"></span>
+                </p>
+            </div>
+            <a href="cadastro-produto.html" class="btn-primary">Novo Produto</a>
+        </div>
+
+        <!-- Estatísticas -->
+        <div id="dashboard-stats" class="dashboard-stats"></div>
+
+        <!-- Vendas recentes -->
+        <div class="table-container">
+            <h3 style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0;">Vendas Recentes</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Produto</th>
+                        <th>Valor</th>
+                        <th>Comissão</th>
+                        <th>Status</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-vendas"></tbody>
+            </table>
+        </div>
+
+        <!-- Links de Afiliado -->
+        <div class="table-container">
+            <h3 style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0;">Meus Links de Afiliado</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Produto</th>
+                        <th>Cliques</th>
+                        <th>Vendas</th>
+                        <th>Comissão Total</th>
+                        <th>Link</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-links"></tbody>
+            </table>
+        </div>
+
+        <!-- Produtos do produtor (apenas produtor/admin) -->
+        <div id="secao-produtos-dashboard" style="display: none;">
+            <div class="table-container">
+                <h3 style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0;">Meus Produtos</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Categoria</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-produtos-dash"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('usuario-nome').textContent = Auth.getUsuario().nome;
+        document.getElementById('usuario-tipo').textContent = 
+            Auth.getUsuario().tipo.charAt(0).toUpperCase() + Auth.getUsuario().tipo.slice(1);
+    </script>
+</body>
+</html>

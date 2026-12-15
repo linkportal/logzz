@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logzz — Afiliados</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Logzz<span>01</span></a>
+            <div class="nav-links" id="nav-links"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Programa de Afiliados</h1>
+            <a href="dashboard.html" class="btn-outline">Voltar ao Dashboard</a>
+        </div>
+
+        <div style="background: var(--white); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h2 style="margin-bottom: 1rem; color: var(--primary);">Como Funciona</h2>
+            <ul style="margin-left: 1.5rem; color: var(--gray);">
+                <li>Cadastre-se como afiliado para gerar links de rastreamento</li>
+                <td>Divulgue os produtos usando seu link único</td>
+                <td>Ganhe comissão sobre cada venda gerada pelo seu link</td>
+                <td>Acompanhe cliques, vendas e comissões no dashboard</td>
+            </ul>
+        </div>
+
+        <!-- Minhas vendas/comissões (admin vê todos) -->
+        <div id="admin-afiliados-lista" style="display: none;">
+            <div class="table-container">
+                <h3 style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0;">Todos os Afiliados (Admin)</h3>
+                <table>
+                    <thead>
+                        <tr><th>Nome</th><th>Email</th><th>Vendas</th><th>Comissões</th></tr>
+                    </thead>
+                    <tbody id="tabela-admin-afiliados"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Meus links -->
+        <div class="table-container">
+            <h3 style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0;">Meus Links de Afiliado</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código de Rastreamento</th>
+                        <th>Produto</th>
+                        <th>Cliques</th>
+                        <th>Vendas</th>
+                        <th>Comissão Total</th>
+                        <th>Link</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-afiliados"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

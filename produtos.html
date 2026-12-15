@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logzz — Produtos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Logzz<span>01</span></a>
+            <div class="nav-links" id="nav-links"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1>Catálogo de Produtos</h1>
+            <a href="dashboard.html" class="btn-outline">Voltar ao Dashboard</a>
+        </div>
+
+        <!-- Formulário de cadastro de produto -->
+        <form id="produto-form" style="display: none; background: var(--white); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Cadastrar Novo Produto</h3>
+            <div class="grid" style="margin-bottom: 1rem;">
+                <div class="form-group">
+                    <label>Nome do Produto</label>
+                    <input type="text" id="prod-nome" class="form-control" placeholder="Ex: Curso Online" required>
+                </div>
+                <div class="form-group">
+                    <label>Preço (R$)</label>
+                    <input type="number" id="prod-preco" class="form-control" placeholder="0.00" step="0.01" required>
+                </div>
+            </div>
+            <div class="grid">
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="prod-desc" class="form-control" rows="3" placeholder="Descreva seu produto"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Estoque</label>
+                    <input type="number" id="prod-estoque" class="form-control" placeholder="0" required>
+                </div>
+            </div>
+            <div class="grid">
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <input type="text" id="prod-categoria" class="form-control" placeholder="Ex: Cursos, Ebooks" required>
+                </div>
+                <div class="form-group">
+                    <label>Comissão Afiliado (%)</label>
+                    <input type="number" id="prod-comissao" class="form-control" placeholder="10" step="0.1" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>URL da Imagem</label>
+                <input type="url" id="prod-imagem" class="form-control" placeholder="https://via.placeholder.com/300x200">
+            </div>
+            <button type="submit" class="btn-primary" style="width: auto;">Cadastrar Produto</button>
+        </form>
+
+        <!-- Grid de produtos -->
+        <div id="produtos-grid" class="grid"></div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

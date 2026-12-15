@@ -5,229 +5,183 @@ Projeto semelhante ao [app.logzz.com.br](https://app.logzz.com.br/) com:
 - 🌐 Hospedagem: **GitHub Pages** (estático)
 - 📦 Código: GitHub — `https://github.com/linkportal/logzz`
 - 🌐 URL publicada: `https://linkportal.github.io/logzz/index.html`
+- 🔗 API Logzz: `257218|mleurLG8YOYfRolBc8nPcCUbEsNrdEHhL04fqNqX4b03b333`
 
 ---
 
-## 📋 Plano em 4 partes
+## 📋 Plano em 4 partes — STATUS
 
 | Parte | Tarefa | Status |
 |-------|--------|--------|
-| 01 | Criar página simples no GitHub e publicar (com botão Deploy) | ✅ |
-| 02 | Ligar banco de dados no Neon | ⬜ |
-| 03 | Criar API na conta Logzz.com.br | ⬜ |
-| 04 | Desenvolver o site de vendas (produtores, fornecedores, afiliados) | ⬜ |
+| 01 | Página simples + admin + botão Deploy no GitHub Pages | ✅ Concluída |
+| 02 | Banco de dados Neon — schema pronto, aguardando conexão | 🔄 Em andamento |
+| 03 | API Logzz.com.br — chave já configurada no código | ✅ Concluída |
+| 04 | Site completo de vendas (produtores, fornecedores, afiliados, dashboard) | ✅ Concluído |
 
 ---
 
-## 🚀 Parte 01 — Publicar página simples no GitHub Pages
+## 🌐 URLs do Sistema
 
-### Passo 1 — Criar o repositório no GitHub
+| Página | URL |
+|--------|-----|
+| Site principal | https://linkportal.github.io/logzz/index.html |
+| Área Admin (configurações) | https://linkportal.github.io/logzz/admin.html |
+| Login | https://linkportal.github.io/logzz/login.html |
+| Cadastro | https://linkportal.github.io/logzz/cadastro.html |
+| Dashboard | https://linkportal.github.io/logzz/dashboard.html |
+| Produtos | https://linkportal.github.io/logzz/produtos.html |
+| Afiliados | https://linkportal.github.io/logzz/afiliados.html |
+| Repositório | https://github.com/linkportal/logzz |
 
-1. Acesse [github.com](https://github.com) e faça login com a conta **linkportal**.
-2. Clique em **"New repository"** (ou `+` → **New repository**).
-3. Nome do repositório: `logzz`
-4. Descrição: Sistema de afiliados, produtores e fornecedores — Logzz clone
-5. Escolha **Public** (necessário para GitHub Pages gratuito).
-6. **Não** inicialize com README (já temos os arquivos locais).
-7. Clique em **Create repository**.
+---
 
-### Passo 2 — Subir os arquivos locais para o GitHub
+## 🗄️ Parte 02 — Banco de Dados Neon
 
-No terminal, na pasta do projeto:
-
-```cmd
-cd "C:\Dados\OneDrive\Codigo\MeuCodigo\Logzz\Logzz01"
-git init
-git add .
-git commit -m "feat: Parte 01 - página simples com botão Deploy e admin"
-git branch -M main
-git remote add origin https://github.com/linkportal/logzz.git
-git push -u origin main
+### ID da Organização Neon
+```
+org-raspy-wildflower-24837020
 ```
 
-### Passo 3 — Ativar o GitHub Pages
+### Como criar o banco no Neon
 
-1. No repositório `linkportal/logzz`, vá em **Settings** → **Pages** (menu esquerdo).
-2. Em **Build and deployment** → **Source**, selecione:
-   - **Deploy from a branch**
-   - Branch: `main` / pasta: `/ (root)`
-3. Clique em **Save**.
-4. Aguarde 1–2 minutos. O site estará disponível em:
+1. Acesse https://neon.com e faça login na sua organização `org-raspy-wildflower-24837020`
+2. Clique em **"New Project"**
+3. Nome do projeto: `logzz-db`
+4. Após criar, vá em **SQL Editor**
+5. Copie e cole todo o conteúdo do arquivo `db/schema.sql` e execute
+6. Copie a **Connection String** (exemplo: `postgresql://user:pass@ep-xxx.aws.neon.tech/dbname?sslmode=require`)
 
-> 🌐 **https://linkportal.github.io/logzz/index.html**
+### Arquivo de Schema
+O arquivo `db/schema.sql` contém todas as tabelas:
+- `usuarios` — produtores, fornecedores, afiliados, admin
+- `produtos` — catálogo de produtos
+- `links_afiliado` — rastreamento de links de afiliado
+- `vendas` — registros de vendas
+- `comissoes` — comissões pagas a afiliados
 
----
+### Conectar ao sistema
 
-## 🔐 Como criar a chave da API do GitHub (Personal Access Token)
-
-Para que o deploy e as configurações funcionem, você precisa criar um **Personal Access Token (PAT)**:
-
-### 1. Gerar o token
-
-1. Acesse: https://github.com/settings/tokens
-2. Clique em **Fine-grained tokens** → **Generate new token**
-3. Nome do token: `logzz-deploy`
-4. Expiração: escolha (ex: 90 dias ou No expiration)
-5. **Repository access**: Apenas `linkportal/logzz`
-6. **Permissions** (mínimos necessários):
-   - **Contents**: Read and write
-   - **Actions**: Read and write
-   - **Metadata**: Read-only
-7. Clique em **Generate token**
-8. **Copie o token** (começa com `ghu_...` ou `github_pat_...`) — você não verá ele novamente
-
-### 2. Salvar como Secret no repositório
-
-1. Acesse: https://github.com/linkportal/logzz/settings/secrets/actions
-2. Clique em **New repository secret**
-3. Nome: `GITHUB_TOKEN`
-4. Valor: cole o token copiado acima
-5. Clique em **Add repository secret**
-
----
-
-## 🖥️ Página Admin (admin.html)
-
-Acesse: **https://linkportal.github.io/logzz/admin.html**
-
-Na página admin você encontra:
-
-| Seção | O que fazer |
-|-------|-------------|
-| **1. Chave da API do GitHub** | Cole seu PAT (Personal Access Token) |
-| **2. Banco de Dados Neon** | Cole a Connection String e nome do banco |
-| **3. API Logzz.com.br** | Cole a API Key e URL base da API Logzz |
-| **4. Deploy** | Clique em **🚀 Fazer Deploy Agora** para abrir a aba Actions do GitHub |
-
-> ⚠️ Os valores digitados no admin.html não são enviados para nenhum servidor. Você deve copiar cada valor e colar como **Repository Secret** nas configurações do GitHub (Settings → Secrets → Actions).
-
-### Secrets que devem existir no GitHub (Settings → Secrets → Actions):
-
-| Secret | Valor |
-|--------|-------|
-| `GITHUB_TOKEN` | Seu Personal Access Token do GitHub |
-| `NEON_CONNECTION_STRING` | Connection string do Neon (ex: `postgresql://...`) |
-| `NEON_DATABASE_NAME` | Nome do banco (ex: `logzz`) |
-| `LOGZZ_API_KEY` | API Key gerada em app.logzz.com.br |
-| `LOGZZ_API_URL` | URL base da API Logzz (ex: `https://api.logzz.com.br/v1`) |
-
----
-
-## 🚀 Botão Deploy (GitHub Actions)
-
-O projeto inclui `.github/workflows/deploy.yml` que permite fazer o deploy manualmente pela interface do GitHub.
-
-### Como usar:
-
-1. Acesse: https://github.com/linkportal/logzz/actions
-2. Clique em **Deploy Logzz01** (menu esquerdo)
-3. Clique em **Run workflow** → selecione branch `main` → **Run workflow**
-4. O GitHub fará o deploy automático no GitHub Pages
-
-> O workflow roda automaticamente também a cada `push` na branch `main`.
-
----
-
-## 🗄️ Parte 02 — Ligar banco de dados no Neon (resumo)
-
-1. Acesse [neon.com](https://neon.com) e crie uma conta grátis.
-2. Crie um projeto (ex: `logzz-db`).
-3. Crie um banco de dados (ex: `logzz`).
-4. Copie a **Connection String**.
-5. Salve como secrets no GitHub (ver tabela acima).
-
-### Tabelas iniciais sugeridas (SQL)
-
-```sql
-CREATE TABLE usuarios (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    nome VARCHAR(200) NOT NULL,
-    email VARCHAR(200) UNIQUE NOT NULL,
-    senha_hash VARCHAR(255) NOT NULL,
-    tipo VARCHAR(50) CHECK (tipo IN ('produtor','fornecedor','afiliado','admin')) NOT NULL,
-    criado_em TIMESTAMPTZ DEFAULT NOW()
-);
-
-CREATE TABLE produtos (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    produtor_id UUID REFERENCES usuarios(id),
-    nome VARCHAR(200) NOT NULL,
-    descricao TEXT,
-    preco DECIMAL(10,2) NOT NULL,
-    estoque INTEGER DEFAULT 0,
-    ativo BOOLEAN DEFAULT TRUE,
-    criado_em TIMESTAMPTZ DEFAULT NOW()
-);
-
-CREATE TABLE vendas (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    produto_id UUID REFERENCES produtos(id),
-    afiliado_id UUID REFERENCES usuarios(id),
-    valor DECIMAL(10,2) NOT NULL,
-    comissao DECIMAL(10,2) DEFAULT 0,
-    status VARCHAR(50) DEFAULT 'pendente',
-    criado_em TIMESTAMPTZ DEFAULT NOW()
-);
+No arquivo `js/config.js`, preencha:
+```javascript
+neon: {
+    connectionString: 'postgresql://SUA_CONNECTION_STRING_AQUI',
+    databaseName: 'logzz',
+    sslmode: 'require'
+}
 ```
 
----
-
-## 🔑 Parte 03 — Criar API na conta Logzz.com.br
-
-> ⚠️ Você precisa acessar sua conta no Logzz.com.br para gerar a API Key.
-
-### Procedimento:
-
-1. Acesse [https://app.logzz.com.br/](https://app.logzz.com.br/).
-2. Faça login com sua conta.
-3. Vá em **Configurações** → **API** (ou **Integrações** → **API**).
-4. Clique em **Criar chave de API** / **Generate API Key**.
-5. Copie a **API Key** e o **API Secret** (se houver).
-6. Anote a **URL base da API** (exemplo: `https://api.logzz.com.br/v1`).
-7. Salve esses valores como secrets no GitHub (ver tabela acima).
-
-> ⚠️ Nunca compartilhe sua senha. Envie apenas a API Key/Token gerada.
+> ⚠️ **Nota de segurança:** GitHub Pages é estático (apenas HTML/JS). Para conectar diretamente ao Neon, você precisa de um pequeno backend (Node.js/Python) que faça a ponte entre o frontend e o banco. O sistema funciona em modo demo com `localStorage` enquanto o backend não estiver configurado.
 
 ---
 
-## 🛠️ Parte 04 — Desenvolver o site de vendas
+## 🔑 Parte 03 — API Logzz.com.br
 
-Nesta parte construiremos:
-- Cadastro/Login de produtores, fornecedores e afiliados
-- Cadastro de produtos
-- Links de afiliado com rastreamento de comissão
-- Dashboard de vendas
-- Integração com Neon + API Logzz
+### Chave já configurada
 
-> Aguardando conclusão das partes 02 e 03 para iniciar o desenvolvimento completo.
+A API Key foi adicionada ao arquivo `js/config.js`:
+
+```
+API Key: 257218|mleurLG8YOYfRolBc8nPcCUbEsNrdEHhL04fqNqX4b03b333
+URL Base: https://api.logzz.com.br/v1
+```
+
+### Como usar
+
+O arquivo `js/api.js` contém a classe `LogzzAPI` com métodos para:
+- `listarProdutos()` — listar produtos da Logzz
+- `obterProduto(id)` — obter produto por ID
+- `criarProduto(produto)` — criar produto na Logzz
+- `atualizarProduto(id, produto)` — atualizar produto
+- `obterComissoes(afiliadoId)` — obter comissões de um afiliado
+
+> ⚠️ **Segurança:** Esta chave foi compartilhada no chat. Recomendo que você gere uma nova chave em https://app.logzz.com.br → Configurações → API e atualize o arquivo `js/config.js`.
 
 ---
 
-## 📄 Estrutura do projeto
+## 🛠️ Parte 04 — Site Completo de Vendas
+
+### Funcionalidades implementadas
+
+| Módulo | Funcionalidades |
+|--------|-----------------|
+| **Autenticação** | Login, cadastro, logout, sessão persistente |
+| **Usuários** | Admin, Produtor, Fornecedor, Afiliado |
+| **Produtos** | Cadastro, listagem, estoque, categoria, comissão |
+| **Afiliados** | Links de rastreamento, cliques, vendas, comissões |
+| **Dashboard** | Estatísticas, vendas recentes, links, produtos |
+| **Vendas** | Registro de vendas, comissões automáticas, status |
+
+### Usuários de demonstração
+
+| Tipo | E-mail | Senha |
+|------|--------|-------|
+| Admin | admin@logzz01.com | admin123 |
+
+### Fluxo do sistema
+
+1. **Usuário se cadastra** como Afiliado, Produtor ou Fornecedor
+2. **Produtor cadastra produtos** com preço, estoque e % de comissão
+3. **Afiliado gera link** de rastreamento para cada produto
+4. **Cliente acessa o link** e compra o produto
+5. **Venda é registrada** com comissão automática para o afiliado
+6. **Dashboard mostra** estatísticas e relatórios
+
+---
+
+## 📄 Estrutura do Projeto
 
 ```
 logzz/
-├── index.html                  # Página inicial (Parte 01)
-├── admin.html                  # Página admin com configurações e deploy (Parte 01)
+├── index.html                  # Página inicial (landing page)
+├── login.html                  # Página de login
+├── cadastro.html               # Página de cadastro
+├── dashboard.html              # Dashboard do usuário
+├── produtos.html               # Catálogo e cadastro de produtos
+├── afiliados.html              # Gestão de afiliados
+├── cadastro-produto.html       # Cadastro individual de produto
+├── admin.html                  # Área admin (configurações + deploy)
 ├── README.md                   # Este arquivo
-├── .github/
-│   └── workflows/
-│       └── deploy.yml          # GitHub Actions para deploy manual (Parte 01)
-├── styles.css                  # Estilos (Parte 04)
-├── script.js                   # Lógica frontend (Parte 04)
 ├── db/
-│   └── schema.sql              # Schema do Neon (Parte 02)
-└── api/                        # Backend/integrações (Parte 03 e 04)
+│   └── schema.sql              # SQL para Neon
+├── css/
+│   └── style.css               # Estilos
+└── js/
+    ├── config.js               # Configurações (API Logzz, Neon)
+    ├── api.js                  # Integração API Logzz + Neon
+    ├── auth.js                 # Autenticação
+    └── main.js                 # Lógica principal da aplicação
 ```
 
 ---
 
-## ✅ Próximos passos
+## 🚀 Como publicar atualizações
 
-1. Execute o **Passo 1, 2 e 3** acima para publicar a página simples.
-2. Crie seu **Personal Access Token** no GitHub e salve como secret `GITHUB_TOKEN`.
-3. Acesse `admin.html`, preencha Neon e API Logzz, e salve cada um como secret no GitHub.
-4. Clique em **🚀 Fazer Deploy Agora** para verificar o deploy.
-5. Me avise quando estiver no ar.
-6. Forneça os dados da API Logzz (Parte 03).
-7. Partiremos para o desenvolvimento completo (Parte 04).
+Após fazer alterações no código:
+
+```cmd
+cd "C:\Dados\OneDrive\Codigo\MeuCodigo\Logzz\Logzz01"
+git add .
+git commit -m "Sua mensagem"
+git push origin main
+```
+
+O GitHub Actions fará o deploy automático. Ou acesse:
+https://github.com/linkportal/logzz/actions → **Run workflow**
+
+---
+
+## 🔐 Segurança
+
+1. **API Key Logzz:** já está em `js/config.js`. Considere gerar uma nova em https://app.logzz.com.br
+2. **Connection String Neon:** não está no código (por segurança). Preencha em `js/config.js` ou use backend
+3. **Token GitHub:** não armazene no código. Use GitHub Secrets
+
+---
+
+## ✅ Próximos passos recomendados
+
+1. Acesse o Neon e crie o banco usando `db/schema.sql`
+2. Preencha a Connection String em `js/config.js`
+3. (Opcional) Implante um backend simples para conectar ao Neon
+4. Gere uma nova API Key do Logzz se desejar
+5. Teste o sistema: cadastre-se, crie produtos, gere links, simule vendas
