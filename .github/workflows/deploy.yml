@@ -1,0 +1,24 @@
+name: Deploy Logzz01
+
+on:
+  workflow_dispatch:  # Permite executar manualmente pela aba Actions do GitHub
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar páginas GitHub
+        uses: actions/configure-pages@v5
+
+      - name: Enviar artefato paraPages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy no GitHub Pages
+        uses: actions/deploy-pages@v4

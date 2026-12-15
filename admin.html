@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logzz — Área Admin | Configurações e Deploy</title>
+    <meta name="description" content="Página administrativa para configurar GitHub, Neon e API Logzz">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: rgba(255,255,255,0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #667eea;
+            text-decoration: none;
+        }
+        .logo span { color: #764ba2; }
+        .btn-back {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn-back:hover { background: #cbd5e1; }
+
+        .admin-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 3rem 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .admin-title {
+            font-size: 1.75rem;
+            margin-bottom: 2rem;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .admin-title span { color: #667eea; }
+
+        .config-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .config-section:last-child { border-bottom: none; }
+        .section-title {
+            font-size: 1.25rem;
+            margin-bottom: 1.25rem;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .section-title span { color: #667eea; }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background: #f8fafc;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.15);
+            background: white;
+        }
+        .form-control::placeholder { color: #94a3b8; }
+        .form-hint {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 0.35rem;
+            display: block;
+        }
+
+        .btn-deploy {
+            background: #10b981;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            transition: background 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-deploy:hover { background: #059669; transform: translateY(-1px); }
+        .btn-deploy:active { transform: translateY(0); }
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 0.875rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+            margin-top: 0.75rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .btn-outline:hover { background: #667eea; color: white; }
+
+        .alert {
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .alert-warning {
+            background: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #92400e;
+        }
+        .alert-info {
+            background: #e0f2fe;
+            border-left: 4px solid #0284c7;
+            color: #0c4a6e;
+        }
+        .alert-danger {
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+            color: #991b1b;
+        }
+
+        .code-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin-top: 0.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .grid-2 { grid-template-columns: 1fr 1fr; }
+        }
+
+        footer {
+            background: rgba(255,255,255,0.9);
+            padding: 2rem 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav">
+            <a href="#" class="logo">Logzz<span>01</span></a>
+            <a href="index.html" class="btn-back">← Voltar ao site</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="admin-card">
+            <div class="admin-title">
+                <span>⚙️</span>
+                Área Admin — Configurações e Deploy
+            </div>
+
+            <!-- Alerta importante -->
+            <div class="alert alert-warning">
+                ⚠️ <strong>Segurança:</strong> Nunca cole sua senha do GitHub aqui. Use apenas um
+                <strong>Personal Access Token (PAT)</strong> com escopos <code>repo</code> e <code>workflow</code>.
+                O token será salvo como <em>Repository Secret</em> no GitHub, não exposto publicamente.
+            </div>
+
+            <!-- 1. GitHub Token -->
+            <div class="config-section">
+                <div class="section-title">
+                    <span>🔑</span>
+                    1. Chave da API do GitHub (Personal Access Token)
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="githubToken">Personal Access Token (PAT)</label>
+                    <input type="password" id="githubToken" class="form-control" placeholder="ghp_...">
+                    <span class="form-hint">Cole aqui o token gerado em: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens</span>
+                </div>
+                <button class="btn-outline" onclick="salvarTokenGitHub()">Salvar token no GitHub (Secret)</button>
+            </div>
+
+            <!-- 2. Neon -->
+            <div class="config-section">
+                <div class="section-title">
+                    <span>🗄️</span>
+                    2. Banco de Dados Neon
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="neonConnectionString">Connection String do Neon</label>
+                    <input type="text" id="neonConnectionString" class="form-control" placeholder="postgresql://user:pass@ep-xxx.aws.neon.tech/dbname?sslmode=require">
+                    <span class="form-hint">Obtenha em: Neon Console → Seu projeto → Connection string</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="neonDatabaseName">Nome do banco de dados</label>
+                    <input type="text" id="neonDatabaseName" class="form-control" placeholder="logzz">
+                    <span class="form-hint">Exemplo: logzz</span>
+                </div>
+                <button class="btn-outline" onclick="salvarNeon()">Salvar configuração do Neon</button>
+            </div>
+
+            <!-- 3. API Logzz -->
+            <div class="config-section">
+                <div class="section-title">
+                    <span>🔗</span>
+                    3. API Logzz.com.br
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="logzzApiKey">API Key do Logzz</label>
+                    <input type="text" id="logzzApiKey" class="form-control" placeholder="Sua API Key gerada em app.logzz.com.br">
+                    <span class="form-hint">Gerencie em: app.logzz.com.br → Configurações → API</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="logzzApiUrl">URL base da API</label>
+                    <input type="url" id="logzzApiUrl" class="form-control" placeholder="https://api.logzz.com.br/v1">
+                    <span class="form-hint">Exemplo: https://api.logzz.com.br/v1</span>
+                </div>
+                <button class="btn-outline" onclick="salvarLogzz()">Salvar configuração da API Logzz</button>
+            </div>
+
+            <!-- Deploy -->
+            <div class="config-section" style="border: none;">
+                <div class="section-title">
+                    <span>🚀</span>
+                    4. Deploy no GitHub Pages
+                </div>
+                <p style="margin-bottom: 1rem; color: #64748b;">
+                    Após salvar as configurações acima, clique no botão abaixo para publicar o site.
+                    O deploy será executado pelo GitHub Actions automaticamente.
+                </p>
+                <button class="btn-deploy" onclick="abrirDeployGitHub()">🚀 Fazer Deploy Agora</button>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #94a3b8;">
+                    Alternativamente, acesse: <strong>https://github.com/linkportal/logzz/actions</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Logzz01 — Área Administrativa. Configurações salvas como Secrets do GitHub.</p>
+    </footer>
+
+    <script>
+        function salvarTokenGitHub() {
+            const token = document.getElementById('githubToken').value.trim();
+            if (!token) {
+                alert('Por favor, cole o Personal Access Token antes de salvar.');
+                return;
+            }
+            alert(
+                'Token copiado para a área de transferência (simulado).\n\n' +
+                'PRÓXIMO PASSO (você faz no GitHub):\n' +
+                '1. Acesse: https://github.com/linkportal/logzz/settings/secrets/actions\n' +
+                '2. Clique em "New repository secret"\n' +
+                '3. Nome: GITHUB_TOKEN\n' +
+                '4. Valor: cole o token aqui\n' +
+                '5. Clique em "Add repository secret"\n\n' +
+                'Isso permite que o GitHub Actions faça o deploy com sua chave.'
+            );
+            navigator.clipboard.writeText(token).then(() => {
+                console.log('Token copiado');
+            });
+        }
+
+        function salvarNeon() {
+            const cs = document.getElementById('neonConnectionString').value.trim();
+            const db = document.getElementById('neonDatabaseName').value.trim();
+            if (!cs || !db) {
+                alert('Preencha a Connection String e o nome do banco.');
+                return;
+            }
+            alert(
+                'Configurações do Neon prontas.\n\n' +
+                'PRÓXIMO PASSO (você faz no GitHub):\n' +
+                '1. Acesse: https://github.com/linkportal/logzz/settings/secrets/actions\n' +
+                '2. Novo secret: NEON_CONNECTION_STRING = ' + cs.substring(0, 30) + '...\n' +
+                '3. Novo secret: NEON_DATABASE_NAME = ' + db + '\n\n' +
+                'Esses valores serão usados na Parte 04 para conectar ao banco.'
+            );
+        }
+
+        function salvarLogzz() {
+            const key = document.getElementById('logzzApiKey').value.trim();
+            const url = document.getElementById('logzzApiUrl').value.trim();
+            if (!key || !url) {
+                alert('Preencha a API Key e a URL.');
+                return;
+            }
+            alert(
+                'Configurações da API Logzz prontas.\n\n' +
+                'PRÓXIMO PASSO (você faz no GitHub):\n' +
+                '1. Acesse: https://github.com/linkportal/logzz/settings/secrets/actions\n' +
+                '2. Novo secret: LOGZZ_API_KEY = ' + key + '\n' +
+                '3. Novo secret: LOGZZ_API_URL = ' + url + '\n\n' +
+                'Esses valores serão usados para integrar com o app.logzz.com.br.'
+            );
+        }
+
+        function abrirDeployGitHub() {
+            window.open('https://github.com/linkportal/logzz/actions', '_blank');
+        }
+    </script>
+</body>
+</html>
