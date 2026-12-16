@@ -90,14 +90,17 @@
 
         <form id="login-form">
             <div class="form-group">
-                <label for="email">E-mail</label>
-                <input type="email" id="email" placeholder="seu@email.com" required>
+                <label for="email">E-mail (opcional)</label>
+                <input type="email" id="email" placeholder="seu@email.com">
             </div>
             <div class="form-group">
-                <label for="senha">Senha</label>
-                <input type="password" id="senha" placeholder="Sua senha" required>
+                <label for="senha">Senha (opcional)</label>
+                <input type="password" id="senha" placeholder="Sua senha">
             </div>
             <button type="submit" class="btn-login">Entrar</button>
+            <button type="button" class="btn-login" style="background:#10b981; margin-top:0.75rem;" onclick="acessoDireto()">
+                🚀 Acesso Direto (sem senha)
+            </button>
         </form>
 
         <div class="footer-link">
@@ -111,6 +114,17 @@
     </div>
 
     <script>
+        function acessoDireto() {
+            const email = document.getElementById('email').value || 'admin@logzz01.com';
+            localStorage.setItem('logzz_usuario', JSON.stringify({
+                id: 'admin',
+                nome: 'Administrador',
+                email: email,
+                tipo: 'admin'
+            }));
+            window.location.href = 'dashboard.html';
+        }
+
         document.getElementById('login-form').onsubmit = function(e) {
             e.preventDefault();
             const email = document.getElementById('email').value;
