@@ -15,7 +15,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3232,
-    host: true, // Permite acesso pela rede local
+    host: true, // Permite acesso pela rede local (ex: http://192.168.15.10:3232)
+    strictPort: false,
     proxy: {
       // Proxy do deploy agent: navegador chama /deploy-api, Vite repassa para o agente local
       '/deploy-api': {
@@ -27,8 +28,24 @@ export default defineConfig({
             if (deployToken) {
               proxyReq.setHeader('x-deploy-token', deployToken);
             }
-            // Injeta Origin para segurança (apenas requisições do próprio site)
-            proxyReq.setHeader('Origin', req.headers.origin || 'http://localhost:3232');
+            const origin = req.headers.origin || `http://${req.headers.host || 'localhost:3232'}`;
+            proxyReq.setHeader('Origin', origin);
+            proxyReq.setHeader('Host', req.headers.host || 'localhost:3232');
+          });
+        },
+      },
+      // Proxy do backup service: navegador chama /backup-api, Vite repassa para o agente local
+      '/backup-api': {
+        target: 'http://127.0.0.1:3234',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/backup-api/, ''),
+        configure: (proxy, options) => {
+          proxy.on('proxyReq', (proxyReq, req, res) => {
+            if (deployToken) {
+              proxyReq.setHeader('x-deploy-token', deployToken);
+            }
+            const origin = req.headers.origin || `http://${req.headers.host || 'localhost:3232'}`;
+            proxyReq.setHeader('Origin', origin);
             proxyReq.setHeader('Host', req.headers.host || 'localhost:3232');
           });
         },

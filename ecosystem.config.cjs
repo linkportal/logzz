@@ -22,5 +22,16 @@ module.exports = {
         DEPLOY_PORT: 3233,
       },
     },
+    {
+      name: 'logzz01-backup',
+      script: 'node',
+      args: 'scripts/backup.cjs',
+      cwd: __dirname,
+      autorestart: true,
+      watch: false,
+      env: {
+        BACKUP_PORT: 3234,
+      },
+    },
   ],
 };
