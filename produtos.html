@@ -4,69 +4,294 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logzz — Produtos</title>
-    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #333;
+        }
+        header {
+            background: #667eea;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; }
+        .logo span { color: #ffd700; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 500; }
+        .nav-links a:hover { text-decoration: underline; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        h1 { font-size: 2rem; margin-bottom: 2rem; color: #333; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-image {
+            height: 200px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; }
+        .product-info { padding: 1.5rem; }
+        .product-info h3 { font-size: 1.25rem; margin-bottom: 0.5rem; color: #333; }
+        .product-info p { color: #64748b; font-size: 0.9rem; margin-bottom: 1rem; }
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        .product-commission {
+            font-size: 0.85rem;
+            color: #10b981;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .btn-comprar {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.875rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        .btn-comprar:hover { background: #5568d3; }
+        .btn-afiliado {
+            width: 100%;
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+        }
+        .btn-afiliado:hover { background: #667eea; color: white; }
+        .empty {
+            text-align: center;
+            padding: 4rem;
+            color: #64748b;
+        }
+        .btn-voltar {
+            background: #667eea;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .btn-voltar:hover { background: #5568d3; }
+    </style>
 </head>
 <body>
 
     <header>
         <div class="nav-container">
             <a href="index.html" class="logo">Logzz<span>01</span></a>
-            <div class="nav-links" id="nav-links"></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="login.html">Entrar</a></li>
+                <li><a href="cadastro.html">Cadastre-se</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
         </div>
     </header>
 
     <div class="container">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-            <h1>Catálogo de Produtos</h1>
-            <a href="dashboard.html" class="btn-outline">Voltar ao Dashboard</a>
+        <a href="index.html" class="btn-voltar">← Voltar ao Início</a>
+        <h1>Catálogo de Produtos</h1>
+        <div id="produtos-grid" class="products-grid">
+            <div class="empty">Carregando produtos...</div>
         </div>
-
-        <!-- Formulário de cadastro de produto -->
-        <form id="produto-form" style="display: none; background: var(--white); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); margin-bottom: 2rem;">
-            <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Cadastrar Novo Produto</h3>
-            <div class="grid" style="margin-bottom: 1rem;">
-                <div class="form-group">
-                    <label>Nome do Produto</label>
-                    <input type="text" id="prod-nome" class="form-control" placeholder="Ex: Curso Online" required>
-                </div>
-                <div class="form-group">
-                    <label>Preço (R$)</label>
-                    <input type="number" id="prod-preco" class="form-control" placeholder="0.00" step="0.01" required>
-                </div>
-            </div>
-            <div class="grid">
-                <div class="form-group">
-                    <label>Descrição</label>
-                    <textarea id="prod-desc" class="form-control" rows="3" placeholder="Descreva seu produto"></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Estoque</label>
-                    <input type="number" id="prod-estoque" class="form-control" placeholder="0" required>
-                </div>
-            </div>
-            <div class="grid">
-                <div class="form-group">
-                    <label>Categoria</label>
-                    <input type="text" id="prod-categoria" class="form-control" placeholder="Ex: Cursos, Ebooks" required>
-                </div>
-                <div class="form-group">
-                    <label>Comissão Afiliado (%)</label>
-                    <input type="number" id="prod-comissao" class="form-control" placeholder="10" step="0.1" required>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>URL da Imagem</label>
-                <input type="url" id="prod-imagem" class="form-control" placeholder="https://via.placeholder.com/300x200">
-            </div>
-            <button type="submit" class="btn-primary" style="width: auto;">Cadastrar Produto</button>
-        </form>
-
-        <!-- Grid de produtos -->
-        <div id="produtos-grid" class="grid"></div>
     </div>
 
-    <script src="js/config.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/main.js"></script>
+    <script>
+        // Produtos de demonstração
+        const produtosDemo = [
+            {
+                id: '1',
+                nome: 'Curso Online Marketing Digital',
+                descricao: 'Curso completo de marketing digital para afiliados iniciantes e avançados.',
+                preco: 197.00,
+                estoque: 100,
+                categoria: 'Cursos',
+                imagem: 'https://via.placeholder.com/300x200?text=Curso+Marketing',
+                comissao: 20,
+                produtor: 'João Produtor'
+            },
+            {
+                id: '2',
+                nome: 'Ebook Vendas pela Internet',
+                descricao: 'Guia prático para vender produtos online como afiliado.',
+                preco: 47.00,
+                estoque: 500,
+                categoria: 'Ebooks',
+                imagem: 'https://via.placeholder.com/300x200?text=Ebook+Vendas',
+                comissao: 30,
+                produtor: 'João Produtor'
+            },
+            {
+                id: '3',
+                nome: 'Ferramenta de Automação',
+                descricao: 'Software para automatizar campanhas de afiliados e redes sociais.',
+                preco: 297.00,
+                estoque: 50,
+                categoria: 'Ferramentas',
+                imagem: 'https://via.placeholder.com/300x200?text=Ferramenta',
+                comissao: 25,
+                produtor: 'Maria Produtora'
+            },
+            {
+                id: '4',
+                nome: 'Consultoria de Afiliados',
+                descricao: 'Consultoria individualizada para alavancar suas vendas como afiliado.',
+                preco: 497.00,
+                estoque: 10,
+                categoria: 'Serviços',
+                imagem: 'https://via.placeholder.com/300x200?text=Consultoria',
+                comissao: 15,
+                produtor: 'Carlos Especialista'
+            }
+        ];
+
+        // Carregar produtos do localStorage ou demo
+        const produtosSalvos = JSON.parse(localStorage.getItem('logzz_produtos') || '[]');
+        const produtos = produtosSalvos.length > 0 ? produtosSalvos : produtosDemo;
+
+        const grid = document.getElementById('produtos-grid');
+        const usuario = JSON.parse(localStorage.getItem('logzz_usuario') || '{}');
+        const ehAfiliado = usuario.tipo === 'afiliado' || usuario.tipo === 'admin';
+
+        grid.innerHTML = produtos.map(p => `
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="${p.imagem}" alt="${p.nome}" onerror="this.src='https://via.placeholder.com/300x200?text=Produto'">
+                </div>
+                <div class="product-info">
+                    <h3>${p.nome}</h3>
+                    <p>${p.descricao}</p>
+                    <div class="product-price">R$ ${parseFloat(p.preco).toFixed(2)}</div>
+                    <div class="product-commission">Comissão para afiliado: ${p.comissao}%</div>
+                    <button class="btn-comprar" onclick="comprarProduto('${p.id}')">Comprar Agora</button>
+                    ${ehAfiliado ? `<a href="#" class="btn-afiliado" onclick="gerarLinkAfiliado('${p.id}', '${p.nome}')">Gerar Link de Afiliado</a>` : ''}
+                </div>
+            </div>
+        `).join('');
+
+        function comprarProduto(id) {
+            const produto = produtos.find(p => p.id === id);
+            if (!produto) return;
+
+            const vendas = JSON.parse(localStorage.getItem('logzz_vendas') || '[]');
+            const comissao = (parseFloat(produto.preco) * parseFloat(produto.comissao)) / 100;
+
+            const venda = {
+                id: Date.now().toString(),
+                produtoId: produto.id,
+                produtoNome: produto.nome,
+                afiliadoId: ehAfiliado ? usuario.id : '',
+                afiliadoNome: ehAfiliado ? usuario.nome : '—',
+                clienteNome: 'Cliente Demo',
+                clienteEmail: 'cliente@demo.com',
+                valor: produto.preco,
+                comissao: ehAfiliado ? comissao : 0,
+                status: 'aprovado',
+                data: new Date().toISOString()
+            };
+
+            vendas.push(venda);
+            localStorage.setItem('logzz_vendas', JSON.stringify(vendas));
+
+            // Atualizar link de afiliado se houver
+            if (ehAfiliado) {
+                const links = JSON.parse(localStorage.getItem('logzz_links') || '[]');
+                const link = links.find(l => l.produtoId === produto.id && l.afiliadoId === usuario.id);
+                if (link) {
+                    link.vendas = (link.vendas || 0) + 1;
+                    link.comissaoTotal = parseFloat((parseFloat(link.comissaoTotal || 0) + comissao).toFixed(2));
+                    localStorage.setItem('logzz_links', JSON.stringify(links));
+                }
+            }
+
+            alert('Compra realizada com sucesso!\nProduto: ' + produto.nome + '\nValor: R$ ' + produto.preco.toFixed(2) +
+                (ehAfiliado ? '\nSua comissão: R$ ' + comissao.toFixed(2) : ''));
+        }
+
+        function gerarLinkAfiliado(id, nomeProduto) {
+            const produto = produtos.find(p => p.id === id);
+            if (!produto) return;
+
+            const links = JSON.parse(localStorage.getItem('logzz_links') || '[]');
+            let link = links.find(l => l.produtoId === id && l.afiliadoId === usuario.id);
+
+            if (!link) {
+                const codigo = 'AFL-' + usuario.id + '-' + id + '-' + Math.random().toString(36).substr(2, 6);
+                link = {
+                    id: Date.now().toString(),
+                    afiliadoId: usuario.id,
+                    afiliadoNome: usuario.nome,
+                    produtoId: produto.id,
+                    produtoNome: produto.nome,
+                    codigo: codigo,
+                    url: window.location.origin + '/?ref=' + codigo,
+                    cliques: 0,
+                    vendas: 0,
+                    comissaoTotal: 0,
+                    ativo: true,
+                    criadoEm: new Date().toISOString()
+                };
+                links.push(link);
+                localStorage.setItem('logzz_links', JSON.stringify(links));
+            }
+
+            // Copiar para área de transferência
+            navigator.clipboard.writeText(link.url).then(() => {
+                alert('Link de afiliado copiado!\n' + link.url);
+            });
+        }
+    </script>
 </body>
 </html>

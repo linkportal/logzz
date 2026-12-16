@@ -4,75 +4,124 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logzz — Cadastro</title>
-    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 500px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo span { font-weight: 800; font-size: 1.5rem; }
+        .logo .prim { color: #667eea; }
+        .logo .seg { color: #764ba2; }
+        h2 { text-align: center; margin-bottom: 1.5rem; color: #333; }
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #555; font-size: 0.95rem; }
+        input, select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus { outline: none; border-color: #667eea; }
+        .btn-cadastro {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            padding: 0.875rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-cadastro:hover { background: #5568d3; }
+        .footer-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .footer-link a { color: #667eea; text-decoration: none; font-weight: 600; }
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .alert-success { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; }
+        .alert-error { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+    </style>
 </head>
 <body>
 
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo">Logzz<span>01</span></a>
-            <div class="nav-links">
-                <a href="index.html">Voltar ao site</a>
-                <a href="login.html">Já tem conta? Entrar</a>
-            </div>
+    <div class="card">
+        <div class="logo">
+            <span class="prim">Logzz</span><span class="seg">01</span>
         </div>
-    </header>
+        <h2>Criar Conta</h2>
 
-    <div class="form-container">
-        <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary);">Criar Conta</h2>
-
-        <div id="msg-sucesso" class="alert alert-success d-none"></div>
-        <div id="msg-erro" class="alert alert-error d-none"></div>
+        <div id="msg-sucesso" class="alert alert-success"></div>
+        <div id="msg-erro" class="alert alert-error"></div>
 
         <form id="cadastro-form">
             <div class="form-group">
                 <label for="tipo">Tipo de Usuário</label>
-                <select id="tipo" class="form-control" required>
-                    <option value="afiliado">Afiliado (divulgar produtos e ganhar comissão)</option>
-                    <option value="produtor">Produtor (cadastrar e vender seus produtos)</option>
-                    <option value="fornecedor">Fornecedor (fornecer produtos para revenda)</option>
+                <select id="tipo" required>
+                    <option value="afiliado">Afiliado — divulgar produtos e ganhar comissão</option>
+                    <option value="produtor">Produtor — cadastrar e vender seus produtos</option>
+                    <option value="fornecedor">Fornecedor — fornecer produtos para revenda</option>
                 </select>
             </div>
             <div class="form-group">
                 <label for="nome">Nome Completo</label>
-                <input type="text" id="nome" class="form-control" placeholder="Seu nome completo" required>
+                <input type="text" id="nome" placeholder="Seu nome completo" required>
             </div>
             <div class="form-group">
                 <label for="email">E-mail</label>
-                <input type="email" id="email" class="form-control" placeholder="seu@email.com" required>
+                <input type="email" id="email" placeholder="seu@email.com" required>
             </div>
             <div class="form-group">
                 <label for="senha">Senha</label>
-                <input type="password" id="senha" class="form-control" placeholder="Mínimo 6 caracteres" required>
+                <input type="password" id="senha" placeholder="Mínimo 6 caracteres" required>
             </div>
             <div class="form-group">
                 <label for="cpf_cnpj">CPF / CNPJ</label>
-                <input type="text" id="cpf_cnpj" class="form-control" placeholder="000.000.000-00">
+                <input type="text" id="cpf_cnpj" placeholder="000.000.000-00">
             </div>
             <div class="form-group">
                 <label for="telefone">Telefone</label>
-                <input type="tel" id="telefone" class="form-control" placeholder="(11) 99999-9999">
+                <input type="tel" id="telefone" placeholder="(11) 99999-9999">
             </div>
-            <div class="form-group">
-                <label for="cidade">Cidade</label>
-                <input type="text" id="cidade" class="form-control" placeholder="São Paulo">
-            </div>
-            <div class="form-group">
-                <label for="estado">Estado</label>
-                <input type="text" id="estado" class="form-control" placeholder="SP" maxlength="2">
-            </div>
-            <button type="submit" class="btn-primary" style="width: 100%;">Criar Conta</button>
+            <button type="submit" class="btn-cadastro">Criar Conta</button>
         </form>
 
-        <p style="text-align: center; margin-top: 1.5rem; color: var(--gray);">
-            Já tem conta? <a href="login.html" style="color: var(--primary); font-weight: 600;">Entrar</a>
-        </p>
+        <div class="footer-link">
+            Já tem conta? <a href="login.html">Entrar</a>
+        </div>
     </div>
 
-    <script src="js/config.js"></script>
-    <script src="js/auth.js"></script>
     <script>
-        document.getElementById('cadastro-form').onsubmit = async (e) => {
+        document.getElementById('cadastro-form').onsubmit = function(e) {
             e.preventDefault();
             const dados = {
                 tipo: document.getElementById('tipo').value,
@@ -80,27 +129,29 @@
                 email: document.getElementById('email').value,
                 senha: document.getElementById('senha').value,
                 cpf_cnpj: document.getElementById('cpf_cnpj').value,
-                telefone: document.getElementById('telefone').value,
-                cidade: document.getElementById('cidade').value,
-                estado: document.getElementById('estado').value
+                telefone: document.getElementById('telefone').value
             };
 
             const msgSucesso = document.getElementById('msg-sucesso');
             const msgErro = document.getElementById('msg-erro');
 
-            try {
-                await Auth.cadastrar(dados);
-                msgErro.classList.add('d-none');
-                msgSucesso.classList.remove('d-none');
-                msgSucesso.textContent = 'Conta criada com sucesso! Redirecionando...';
-                setTimeout(() => {
-                    window.location.href = 'login.html';
-                }, 2000);
-            } catch (erro) {
-                msgSucesso.classList.add('d-none');
-                msgErro.classList.remove('d-none');
-                msgErro.textContent = erro.message;
+            // Salvar usuário no localStorage
+            const usuarios = JSON.parse(localStorage.getItem('logzz_usuarios') || '[]');
+            if (usuarios.find(u => u.email === dados.email)) {
+                msgErro.style.display = 'block';
+                msgErro.textContent = 'Este e-mail já está cadastrado';
+                msgSucesso.style.display = 'none';
+                return;
             }
+
+            usuarios.push({ ...dados, id: Date.now().toString(), ativo: true, criado_em: new Date().toISOString() });
+            localStorage.setItem('logzz_usuarios', JSON.stringify(usuarios));
+
+            msgErro.style.display = 'none';
+            msgSucesso.style.display = 'block';
+            msgSucesso.textContent = 'Conta criada com sucesso! Redirecionando para o login...';
+
+            setTimeout(() => { window.location.href = 'login.html'; }, 2000);
         };
     </script>
 </body>

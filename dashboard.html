@@ -4,69 +4,286 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Logzz — Dashboard</title>
-    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #333;
+        }
+        header {
+            background: #667eea;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; }
+        .logo span { color: #ffd700; }
+        .user-info { display: flex; align-items: center; gap: 1rem; }
+        .user-info span { font-size: 0.9rem; opacity: 0.9; }
+        .btn-logout {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .sidebar-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav-pill {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .nav-pill:hover, .nav-pill.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .section {
+            display: none;
+        }
+        .section.active { display: block; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .stat-card h4 { color: #666; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .stat-card .valor { font-size: 2rem; font-weight: 700; color: #333; }
+        .stat-card .valor.success { color: #10b981; }
+        .stat-card .valor.info { color: #3b82f6; }
+        .stat-card .valor.warning { color: #f59e0b; }
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f8fafc; font-weight: 600; color: #64748b; font-size: 0.85rem; text-transform: uppercase; }
+        tr:hover { background: #f8fafc; }
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-pendente { background: #fef3c7; color: #92400e; }
+        .badge-aprovado { background: #d1fae5; color: #065f46; }
+        .badge-pago { background: #dbeafe; color: #1e40af; }
+        .badge-cancelado { background: #fee2e2; color: #991b1b; }
+        .btn-action {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-action:hover { background: #5568d3; }
+        .btn-success { background: #10b981; }
+        .btn-success:hover { background: #059669; }
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 1px solid #667eea;
+        }
+        .btn-outline:hover { background: #667eea; color: white; }
+        .form-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 600px;
+        }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #555; font-size: 0.95rem; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .form-group input:focus { outline: none; border-color: #667eea; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .alert-success { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; }
+        .alert-error { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+        .alert-info { background: #dbeafe; color: #1e40af; border-left: 4px solid #3b82f6; }
+        .text-center { text-align: center; }
+        .text-muted { color: #64748b; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .container { padding: 1rem; }
+        }
+    </style>
 </head>
 <body>
 
     <header>
         <div class="nav-container">
-            <a href="index.html" class="logo">Logzz<span>01</span></a>
-            <div class="nav-links" id="nav-links"></div>
+            <div class="logo">Logzz<span>01</span></div>
+            <div class="user-info">
+                <span id="usuario-nome">Usuário</span>
+                <span id="usuario-tipo"></span>
+                <button class="btn-logout" onclick="sair()">Sair</button>
+            </div>
         </div>
     </header>
 
     <div class="container">
-        <div class="dashboard-header">
-            <div>
-                <h1>Dashboard <span style="color: var(--gray); font-weight: 400;">| Bem-vindo, <span id="usuario-nome"></span></span></h1>
-                <p style="color: var(--gray); font-size: 0.9rem; margin-top: 0.25rem;">
-                    <span id="usuario-tipo"></span>
-                </p>
+        <div class="sidebar-nav">
+            <a href="#" class="nav-pill active" onclick="mostrarSecao('dashboard', this)">Dashboard</a>
+            <a href="#" class="nav-pill" onclick="mostrarSecao('produtos', this)">Produtos</a>
+            <a href="#" class="nav-pill" onclick="mostrarSecao('vendas', this)">Vendas</a>
+            <a href="#" class="nav-pill" onclick="mostrarSecao('afiliados', this)">Afiliados</a>
+            <a href="#" class="nav-pill" onclick="mostrarSecao('clientes', this)">Clientes</a>
+            <a href="#" class="nav-pill" onclick="mostrarSecao('relatorios', this)">Relatórios</a>
+            <a href="#" class="nav-pill" onclick="mostrarSecao('configuracoes', this)">Configurações</a>
+            <a href="#" class="nav-pill" onclick="mostrarSecao('admin', this)">Admin (Deploy/Backup)</a>
+        </div>
+
+        <!-- Dashboard -->
+        <section id="secao-dashboard" class="section active">
+            <h1 style="margin-bottom: 1rem;">Dashboard</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Total Vendas</h4>
+                    <div class="valor success" id="stat-vendas">R$ 0,00</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Minhas Comissões</h4>
+                    <div class="valor info" id="stat-comissoes">R$ 0,00</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Produtos Cadastrados</h4>
+                    <div class="valor" id="stat-produtos">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Total Clicks</h4>
+                    <div class="valor warning" id="stat-clicks">0</div>
+                </div>
             </div>
-            <a href="cadastro-produto.html" class="btn-primary">Novo Produto</a>
-        </div>
+            <div class="table-container">
+                <h3 style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0;">Vendas Recentes</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Produto</th>
+                            <th>Valor</th>
+                            <th>Comissão</th>
+                            <th>Status</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-vendas"></tbody>
+                </table>
+            </div>
+        </section>
 
-        <!-- Estatísticas -->
-        <div id="dashboard-stats" class="dashboard-stats"></div>
-
-        <!-- Vendas recentes -->
-        <div class="table-container">
-            <h3 style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0;">Vendas Recentes</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Cliente</th>
-                        <th>Produto</th>
-                        <th>Valor</th>
-                        <th>Comissão</th>
-                        <th>Status</th>
-                        <th>Data</th>
-                    </tr>
-                </thead>
-                <tbody id="tabela-vendas"></tbody>
-            </table>
-        </div>
-
-        <!-- Links de Afiliado -->
-        <div class="table-container">
-            <h3 style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0;">Meus Links de Afiliado</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Código</th>
-                        <th>Produto</th>
-                        <th>Cliques</th>
-                        <th>Vendas</th>
-                        <th>Comissão Total</th>
-                        <th>Link</th>
-                    </tr>
-                </thead>
-                <tbody id="tabela-links"></tbody>
-            </table>
-        </div>
-
-        <!-- Produtos do produtor (apenas produtor/admin) -->
-        <div id="secao-produtos-dashboard" style="display: none;">
+        <!-- Produtos -->
+        <section id="secao-produtos" class="section">
+            <h1 style="margin-bottom: 1rem;">Produtos</h1>
+            <button class="btn-action btn-success" onclick="mostrarFormProduto()">+ Novo Produto</button>
+            <div id="msg-produto-sucesso" class="alert alert-success" style="display:none;"></div>
+            <div id="form-produto" style="display:none; margin-bottom: 2rem;">
+                <div class="form-card">
+                    <h3 style="margin-bottom: 1rem;">Cadastrar Produto</h3>
+                    <form id="produto-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nome do Produto</label>
+                                <input type="text" id="prod-nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Preço (R$)</label>
+                                <input type="number" step="0.01" id="prod-preco" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Descrição</label>
+                            <textarea id="prod-desc" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Estoque</label>
+                                <input type="number" id="prod-estoque" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Categoria</label>
+                                <input type="text" id="prod-categoria">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Comissão Afiliado (%)</label>
+                                <input type="number" step="0.1" value="10" id="prod-comissao">
+                            </div>
+                            <div class="form-group">
+                                <label>URL da Imagem</label>
+                                <input type="url" id="prod-imagem">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-action btn-success" style="margin-top: 1rem;">Salvar Produto</button>
+                        <button type="button" class="btn-action btn-outline" onclick="esconderFormProduto()" style="margin-top: 1rem; margin-left: 1rem;">Cancelar</button>
+                    </form>
+                </div>
+            </div>
             <div class="table-container">
                 <h3 style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0;">Meus Produtos</h3>
                 <table>
@@ -76,23 +293,445 @@
                             <th>Preço</th>
                             <th>Estoque</th>
                             <th>Categoria</th>
+                            <th>Comissão</th>
+                            <th>Status</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-produtos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Vendas -->
+        <section id="secao-vendas" class="section">
+            <h1 style="margin-bottom: 1rem;">Vendas</h1>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Produto</th>
+                            <th>Afiliado</th>
+                            <th>Valor</th>
+                            <th>Comissão</th>
+                            <th>Status</th>
+                            <th>Data</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-todas-vendas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Afiliados -->
+        <section id="secao-afiliados" class="section">
+            <h1 style="margin-bottom: 1rem;">Afiliados</h1>
+            <div class="table-container">
+                <h3 style="padding: 1.5rem 2rem; border-bottom: 1px solid #e2e8f0;">Meus Links de Afiliado</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Produto</th>
+                            <th>Cliques</th>
+                            <th>Vendas</th>
+                            <th>Comissão Total</th>
+                            <th>Link</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-links"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Clientes -->
+        <section id="secao-clientes" class="section">
+            <h1 style="margin-bottom: 1rem;">Clientes</h1>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Tipo</th>
+                            <th>Cadastro</th>
                             <th>Status</th>
                         </tr>
                     </thead>
-                    <tbody id="tabela-produtos-dash"></tbody>
+                    <tbody id="tabela-clientes"></tbody>
                 </table>
             </div>
-        </div>
+        </section>
 
+        <!-- Relatórios -->
+        <section id="secao-relatorios" class="section">
+            <h1 style="margin-bottom: 1rem;">Relatórios</h1>
+            <div class="grid-2">
+                <div class="card" style="background:white;padding:2rem;border-radius:12px;box-shadow:0 4px 6px rgba(0,0,0,0.05);">
+                    <h3>Vendas por Período</h3>
+                    <p class="text-muted">Selecione o período para gerar relatório.</p>
+                    <div class="form-group" style="margin-top:1rem;">
+                        <input type="date" id="data-inicio">
+                    </div>
+                    <div class="form-group" style="margin-bottom:1rem;">
+                        <input type="date" id="data-fim">
+                    </div>
+                    <button class="btn-action btn-success" style="width:100%;">Gerar Relatório</button>
+                </div>
+                <div class="card" style="background:white;padding:2rem;border-radius:12px;box-shadow:0 4px 6px rgba(0,0,0,0.05);">
+                    <h3>Comissões por Afiliado</h3>
+                    <p class="text-muted">Veja quais afiliados geraram mais comissões.</p>
+                    <div id="relatorio-comissoes" class="text-muted">Carregando dados...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configurações -->
+        <section id="secao-configuracoes" class="section">
+            <h1 style="margin-bottom: 1rem;">Configurações do Sistema</h1>
+            <div class="grid-2">
+                <div class="form-card">
+                    <h3>Banco de Dados Neon</h3>
+                    <p class="text-muted" style="margin-bottom:1rem;">Configure a connection string do seu banco Neon.</p>
+                    <form id="form-neon">
+                        <div class="form-group">
+                            <label>Connection String</label>
+                            <input type="text" id="neon-conn" placeholder="postgresql://usuario:senha@host/dbname?sslmode=require">
+                        </div>
+                        <div class="form-group">
+                            <label>Nome do Banco</label>
+                            <input type="text" id="neon-db" value="logzz">
+                        </div>
+                        <button type="submit" class="btn-action btn-success">Salvar Configuração Neon</button>
+                    </form>
+                </div>
+                <div class="form-card">
+                    <h3>API Logzz.com.br</h3>
+                    <p class="text-muted" style="margin-bottom:1rem;">Configure a integração com a API do Logzz.</p>
+                    <form id="form-logzz">
+                        <div class="form-group">
+                            <label>API Key</label>
+                            <input type="text" id="logzz-key" value="257218|mleurLG8YOYfRolBc8nPcCUbEsNrdEHhL04fqNqX4b03b333">
+                        </div>
+                        <div class="form-group">
+                            <label>URL Base da API</label>
+                            <input type="url" id="logzz-url" value="https://api.logzz.com.br/v1">
+                        </div>
+                        <button type="submit" class="btn-action btn-success">Salvar API Logzz</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin (Deploy + Backup) -->
+        <section id="secao-admin" class="section">
+            <h1 style="margin-bottom: 1rem;">Administração — Deploy e Backup</h1>
+
+            <div class="grid-2">
+                <!-- Deploy -->
+                <div class="form-card" style="border-left: 4px solid #10b981;">
+                    <h3 style="color: #10b981;">🚀 Deploy no GitHub Pages</h3>
+                    <p class="text-muted" style="margin-bottom:1.5rem;">Publique o código deste repositório no GitHub Pages automaticamente.</p>
+                    <div class="alert alert-info" style="margin-bottom:1.5rem; font-size: 0.9rem;">
+                        ⚠️ Para funcionar, salve seu GitHub Personal Access Token nas Configurações acima.
+                    </div>
+                    <button class="btn-action btn-success" onclick="fazerDeploy()" style="width:100%; padding: 1rem; font-size: 1rem;">
+                        Fazer Deploy Agora
+                    </button>
+                    <div id="msg-deploy" style="margin-top:1rem;"></div>
+                </div>
+
+                <!-- Backup Código -->
+                <div class="form-card" style="border-left: 4px solid #667eea;">
+                    <h3 style="color: #667eea;">💾 Backup do Código</h3>
+                    <p class="text-muted" style="margin-bottom:1.5rem;">Gere um ZIP com todos os arquivos do projeto para download.</p>
+                    <button class="btn-action btn-outline" onclick="criarBackupCodigo()" style="width:100%; padding: 1rem; font-size: 1rem;">
+                        Criar Backup do Código
+                    </button>
+                    <div id="msg-backup-codigo" style="margin-top:1rem;"></div>
+                </div>
+
+                <!-- Backup Banco -->
+                <div class="form-card" style="border-left: 4px solid #f59e0b;">
+                    <h3 style="color: #f59e0b;">🗄️ Backup do Banco de Dados</h3>
+                    <p class="text-muted" style="margin-bottom:1.5rem;">Exporte os dados do banco (usuários, produtos, vendas, links) em JSON.</p>
+                    <button class="btn-action btn-outline" onclick="criarBackupBanco()" style="width:100%; padding: 1rem; font-size: 1rem;">
+                        Criar Backup do Banco
+                    </button>
+                    <div id="msg-backup-banco" style="margin-top:1rem;"></div>
+                </div>
+
+                <!-- Status -->
+                <div class="form-card">
+                    <h3>ℹ️ Informações do Sistema</h3>
+                    <ul style="list-style:none; padding:0;">
+                        <li style="margin-bottom:0.5rem;"><strong>Versão:</strong> 1.0.0</li>
+                        <li style="margin-bottom:0.5rem;"><strong>Banco:</strong> Neon PostgreSQL</li>
+                        <li style="margin-bottom:0.5rem;"><strong>API Logzz:</strong> Configurada</li>
+                        <li style="margin-bottom:0.5rem;"><strong>Deploy:</strong> GitHub Pages</li>
+                        <li style="margin-bottom:0.5rem;"><strong>Site Local:</strong> http://localhost:3232</li>
+                        <li style="margin-bottom:0.5rem;"><strong>GitHub:</strong> linkportal/logzz</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </div>
 
-    <script src="js/config.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/main.js"></script>
     <script>
-        document.getElementById('usuario-nome').textContent = Auth.getUsuario().nome;
-        document.getElementById('usuario-tipo').textContent = 
-            Auth.getUsuario().tipo.charAt(0).toUpperCase() + Auth.getUsuario().tipo.slice(1);
+        // Dados simulados
+        let usuarios = JSON.parse(localStorage.getItem('logzz_usuarios') || '[]');
+        let produtos = JSON.parse(localStorage.getItem('logzz_produtos') || '[]');
+        let vendas = JSON.parse(localStorage.getItem('logzz_vendas') || '[]');
+        let links = JSON.parse(localStorage.getItem('logzz_links') || '[]');
+
+        const usuarioLogado = JSON.parse(localStorage.getItem('logzz_usuario') || '{}');
+
+        if (!usuarioLogado.id) {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('usuario-nome').textContent = usuarioLogado.nome || 'Usuário';
+        document.getElementById('usuario-tipo').textContent = '(' + (usuarioLogado.tipo || 'usuário') + ')';
+
+        function sair() {
+            localStorage.removeItem('logzz_usuario');
+            window.location.href = 'login.html';
+        }
+
+        function mostrarSecao(id, elemento) {
+            // Esconder todas as seções
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+
+            // Mostrar seção selecionada
+            document.getElementById('secao-' + id).classList.add('active');
+            if (elemento) elemento.classList.add('active');
+
+            // Carregar dados da seção
+            if (id === 'dashboard') carregarDashboard();
+            if (id === 'produtos') carregarProdutos();
+            if (id === 'vendas') carregarVendas();
+            if (id === 'afiliados') carregarAfiliados();
+            if (id === 'clientes') carregarClientes();
+        }
+
+        function carregarDashboard() {
+            const vendasUsuario = usuarioLogado.tipo === 'admin'
+                ? vendas
+                : vendas.filter(v => v.afiliadoId === usuarioLogado.id || v.produtorId === usuarioLogado.id);
+
+            const totalVendas = vendasUsuario.reduce((sum, v) => sum + parseFloat(v.valor || 0), 0);
+            const totalComissoes = vendasUsuario.reduce((sum, v) => sum + parseFloat(v.comissao || 0), 0);
+
+            document.getElementById('stat-vendas').textContent = 'R$ ' + totalVendas.toFixed(2);
+            document.getElementById('stat-comissoes').textContent = 'R$ ' + totalComissoes.toFixed(2);
+            document.getElementById('stat-produtos').textContent = produtos.length;
+            document.getElementById('stat-clicks').textContent = links.reduce((s, l) => s + l.cliques, 0);
+
+            const tbody = document.getElementById('tabela-vendas');
+            tbody.innerHTML = vendasUsuario.slice(0, 5).map(v => `
+                <tr>
+                    <td>${v.clienteNome || 'Cliente'}</td>
+                    <td>${v.produtoNome || 'Produto'}</td>
+                    <td>R$ ${parseFloat(v.valor || 0).toFixed(2)}</td>
+                    <td>R$ ${parseFloat(v.comissao || 0).toFixed(2)}</td>
+                    <td><span class="badge badge-${v.status || 'pendente'}">${v.status || 'pendente'}</span></td>
+                    <td>${new Date(v.data).toLocaleDateString('pt-BR')}</td>
+                </tr>
+            `).join('') || '<tr><td colspan="6" style="text-align:center; color:#64748b;">Nenhuma venda encontrada</td></tr>';
+        }
+
+        function carregarProdutos() {
+            const tbody = document.getElementById('tabela-produtos');
+            tbody.innerHTML = produtos.map(p => `
+                <tr>
+                    <td>${p.nome}</td>
+                    <td>R$ ${parseFloat(p.preco || 0).toFixed(2)}</td>
+                    <td>${p.estoque}</td>
+                    <td>${p.categoria || '-'}</td>
+                    <td>${p.comissao || 10}%</td>
+                    <td><span class="badge badge-aprovado">${p.ativo ? 'Ativo' : 'Inativo'}</span></td>
+                    <td>
+                        <button class="btn-action btn-outline" style="padding:0.4rem 0.8rem; font-size:0.85rem;">Editar</button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="7" style="text-align:center; color:#64748b;">Nenhum produto cadastrado</td></tr>';
+        }
+
+        function carregarVendas() {
+            const tbody = document.getElementById('tabela-todas-vendas');
+            tbody.innerHTML = vendas.map(v => `
+                <tr>
+                    <td>#${v.id}</td>
+                    <td>${v.clienteNome || 'Cliente'}</td>
+                    <td>${v.produtoNome || 'Produto'}</td>
+                    <td>${v.afiliadoNome || '—'}</td>
+                    <td>R$ ${parseFloat(v.valor || 0).toFixed(2)}</td>
+                    <td>R$ ${parseFloat(v.comissao || 0).toFixed(2)}</td>
+                    <td><span class="badge badge-${v.status || 'pendente'}">${v.status || 'pendente'}</span></td>
+                    <td>${new Date(v.data).toLocaleDateString('pt-BR')}</td>
+                    <td>
+                        <button class="btn-action btn-outline" style="padding:0.4rem 0.8rem; font-size:0.85rem;">Detalhes</button>
+                    </td>
+                </tr>
+            `).join('') || '<tr><td colspan="9" style="text-align:center; color:#64748b;">Nenhuma venda encontrada</td></tr>';
+        }
+
+        function carregarAfiliados() {
+            const tbody = document.getElementById('tabela-links');
+            tbody.innerHTML = links.map(l => `
+                <tr>
+                    <td><code style="font-size:0.85rem;">${l.codigo}</code></td>
+                    <td>${l.produtoNome || 'Produto'}</td>
+                    <td>${l.cliques}</td>
+                    <td>${l.vendas}</td>
+                    <td>R$ ${parseFloat(l.comissaoTotal || 0).toFixed(2)}</td>
+                    <td><input type="text" value="${l.url}" readonly style="width:140px; padding:0.4rem; border:1px solid #e2e8f0; border-radius:4px; font-size:0.85rem;"></td>
+                </tr>
+            `).join('') || '<tr><td colspan="6" style="text-align:center; color:#64748b;">Nenhum link de afiliado</td></tr>';
+        }
+
+        function carregarClientes() {
+            const tbody = document.getElementById('tabela-clientes');
+            tbody.innerHTML = usuarios.map(u => `
+                <tr>
+                    <td>${u.nome}</td>
+                    <td>${u.email}</td>
+                    <td><span class="badge badge-${u.tipo === 'admin' ? 'aprovado' : 'pendente'}">${u.tipo}</span></td>
+                    <td>${new Date(u.criadoEm).toLocaleDateString('pt-BR')}</td>
+                    <td><span class="badge badge-aprovado">${u.ativo ? 'Ativo' : 'Inativo'}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // Formulário de produto
+        function mostrarFormProduto() {
+            document.getElementById('form-produto').style.display = 'block';
+            document.getElementById('msg-produto-sucesso').style.display = 'none';
+        }
+
+        function esconderFormProduto() {
+            document.getElementById('form-produto').style.display = 'none';
+        }
+
+        document.getElementById('produto-form').onsubmit = function(e) {
+            e.preventDefault();
+            const produto = {
+                id: Date.now().toString(),
+                nome: document.getElementById('prod-nome').value,
+                descricao: document.getElementById('prod-desc').value,
+                preco: parseFloat(document.getElementById('prod-preco').value),
+                estoque: parseInt(document.getElementById('prod-estoque').value),
+                categoria: document.getElementById('prod-categoria').value,
+                imagem: document.getElementById('prod-imagem').value || 'https://via.placeholder.com/300x200',
+                comissao: parseFloat(document.getElementById('prod-comissao').value) || 10,
+                produtorId: usuarioLogado.id,
+                produtorNome: usuarioLogado.nome,
+                ativo: true,
+                criadoEm: new Date().toISOString()
+            };
+            produtos.push(produto);
+            localStorage.setItem('logzz_produtos', JSON.stringify(produtos));
+            document.getElementById('produto-form').reset();
+            esconderFormProduto();
+            document.getElementById('msg-produto-sucesso').style.display = 'block';
+            document.getElementById('msg-produto-sucesso').textContent = 'Produto cadastrado com sucesso!';
+            carregarProdutos();
+            carregarDashboard();
+        };
+
+        // Formulário Neon
+        document.getElementById('form-neon').onsubmit = function(e) {
+            e.preventDefault();
+            const conn = document.getElementById('neon-conn').value;
+            const db = document.getElementById('neon-db').value;
+            localStorage.setItem('logzz_neon_conn', conn);
+            localStorage.setItem('logzz_neon_db', db);
+            alert('Configuração do Neon salva!');
+        };
+
+        // Formulário API Logzz
+        document.getElementById('form-logzz').onsubmit = function(e) {
+            e.preventDefault();
+            const key = document.getElementById('logzz-key').value;
+            const url = document.getElementById('logzz-url').value;
+            localStorage.setItem('logzz_api_key', key);
+            localStorage.setItem('logzz_api_url', url);
+            alert('Configuração da API Logzz salva!');
+        };
+
+        // Deploy
+        async function fazerDeploy() {
+            const msg = document.getElementById('msg-deploy');
+            msg.innerHTML = '<div class="alert alert-info">Iniciando deploy...</div>';
+            try {
+                const token = localStorage.getItem('logzz_github_token') || '';
+                const resposta = await fetch('/deploy-api/deploy', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-deploy-token': token
+                    },
+                    body: JSON.stringify({ message: 'Deploy via painel admin Logzz01' })
+                });
+                const resultado = await resposta.json();
+                if (resposta.ok) {
+                    msg.innerHTML = '<div class="alert alert-success">Deploy concluído com sucesso!</div>';
+                } else {
+                    msg.innerHTML = '<div class="alert alert-error">Erro: ' + (resultado.erro || 'desconhecido') + '</div>';
+                }
+            } catch (err) {
+                msg.innerHTML = '<div class="alert alert-error">Erro de conexão: ' + err.message + '</div>';
+            }
+        }
+
+        // Backup Código
+        async function criarBackupCodigo() {
+            const msg = document.getElementById('msg-backup-codigo');
+            msg.innerHTML = '<div class="alert alert-info">Criando backup do código...</div>';
+            try {
+                const token = localStorage.getItem('logzz_github_token') || '';
+                const resposta = await fetch('/backup-api/backup/codigo/criar', {
+                    method: 'POST',
+                    headers: { 'x-deploy-token': token }
+                });
+                const resultado = await resposta.json();
+                if (resposta.ok) {
+                    msg.innerHTML = '<div class="alert alert-success">Backup criado: ' + resultado.arquivo + ' (' + resultado.totalArquivos + ' arquivos)</div>';
+                } else {
+                    msg.innerHTML = '<div class="alert alert-error">Erro: ' + (resultado.erro || 'desconhecido') + '</div>';
+                }
+            } catch (err) {
+                msg.innerHTML = '<div class="alert alert-error">Erro de conexão: ' + err.message + '</div>';
+            }
+        }
+
+        // Backup Banco
+        async function criarBackupBanco() {
+            const msg = document.getElementById('msg-backup-banco');
+            msg.innerHTML = '<div class="alert alert-info">Criando backup do banco...</div>';
+            try {
+                const token = localStorage.getItem('logzz_github_token') || '';
+                const resposta = await fetch('/backup-api/backup/banco/criar', {
+                    method: 'POST',
+                    headers: { 'x-deploy-token': token }
+                });
+                const resultado = await resposta.json();
+                if (resposta.ok) {
+                    msg.innerHTML = '<div class="alert alert-success">Backup do banco criado: ' + resultado.arquivo + '</div>';
+                } else {
+                    msg.innerHTML = '<div class="alert alert-error">Erro: ' + (resultado.erro || 'desconhecido') + '</div>';
+                }
+            } catch (err) {
+                msg.innerHTML = '<div class="alert alert-error">Erro de conexão: ' + err.message + '</div>';
+            }
+        }
+
+        // Carregar dados iniciais
+        carregarDashboard();
     </script>
 </body>
 </html>
