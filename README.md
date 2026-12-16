@@ -2,36 +2,95 @@
 
 Projeto semelhante ao [app.logzz.com.br](https://app.logzz.com.br/) com:
 - 🗄️ Banco de dados: **Neon** (PostgreSQL)
-- 🌐 Hospedagem: **GitHub Pages** (estático)
-- 📦 Código: GitHub — `https://github.com/linkportal/logzz`
-- 🌐 URL publicada: `https://linkportal.github.io/logzz/index.html`
-- 🔗 API Logzz: `257218|mleurLG8YOYfRolBc8nPcCUbEsNrdEHhL04fqNqX4b03b333`
+- 🌐 Frontend: **React 18 + TypeScript + Vite**
+- 🎨 Estilização: **Tailwind CSS**
+- 🔐 Autenticação: Simulado (localStorage) — pronto para backend real
+- 🔗 API Logzz.com.br: chave já configurada
+- 🚀 Deploy: **Agente local na porta 3233** + **GitHub Pages**
+- 💻 Site local: **http://localhost:3232**
 
 ---
 
-## 📋 Plano em 4 partes — STATUS
+## 🌐 URLs
 
-| Parte | Tarefa | Status |
-|-------|--------|--------|
-| 01 | Página simples + admin + botão Deploy no GitHub Pages | ✅ Concluída |
-| 02 | Banco de dados Neon — schema pronto, aguardando conexão | 🔄 Em andamento |
-| 03 | API Logzz.com.br — chave já configurada no código | ✅ Concluída |
-| 04 | Site completo de vendas (produtores, fornecedores, afiliados, dashboard) | ✅ Concluído |
-
----
-
-## 🌐 URLs do Sistema
-
-| Página | URL |
-|--------|-----|
-| Site principal | https://linkportal.github.io/logzz/index.html |
-| Área Admin (configurações) | https://linkportal.github.io/logzz/admin.html |
-| Login | https://linkportal.github.io/logzz/login.html |
-| Cadastro | https://linkportal.github.io/logzz/cadastro.html |
-| Dashboard | https://linkportal.github.io/logzz/dashboard.html |
-| Produtos | https://linkportal.github.io/logzz/produtos.html |
-| Afiliados | https://linkportal.github.io/logzz/afiliados.html |
+| Ambiente | URL |
+|----------|-----|
+| Site local (desenvolvimento) | http://localhost:3232 |
+| Deploy Agent (interno) | http://127.0.0.1:3233 |
+| GitHub Pages (produção) | https://linkportal.github.io/logzz/ |
 | Repositório | https://github.com/linkportal/logzz |
+
+---
+
+## 🏗️ Arquitetura
+
+```
+┌─────────────────┐      ┌──────────────────┐      ┌─────────────────┐
+│   Navegador     │      │   GitHub Pages   │      │    Neon         │
+│  (React App)    │◄────►│ (Build estático) │◄────►│ (PostgreSQL)    │
+│  Porta 3232     │      │                  │      │                 │
+└─────────────────┘      └──────────────────┘      └─────────────────┘
+       ▲                           ▲
+       │                           │
+┌──────▼──────────────────────────▼──────┐
+│     Deploy Agent (Node.js)              │
+│     Porta 3233 (apenas localhost)       │
+│     Recebe /deploy-api do Vite          │
+└─────────────────────────────────────────┘
+```
+
+---
+
+## 🚀 Como rodar nesta máquina
+
+### Pré-requisitos
+- Node.js instalado (versão 18+)
+- Git instalado
+
+### Passo 1: Instalar dependências
+
+No terminal, na pasta do projeto:
+
+```cmd
+cd "C:\Dados\OneDrive\Codigo\MeuCodigo\Logzz\Logzz01"
+npm install
+```
+
+### Passo 2: Configurar variáveis de ambiente
+
+```cmd
+copy .env.example .env
+```
+
+Edite o arquivo `.env` e preencha:
+- `VITE_NEON_CONNECTION_STRING` — sua connection string do Neon
+- `VITE_LOGZZ_API_KEY` — já está preenchida com sua chave
+
+### Passo 3: Iniciar o site local
+
+```cmd
+npm run dev
+```
+
+O site estará disponível em: **http://localhost:3232**
+
+### Passo 4: Iniciar o Deploy Agent (para usar o botão Deploy no Admin)
+
+Em outro terminal:
+
+```cmd
+npm run deploy:agent
+```
+
+Ou use PM2 (recomendado):
+
+```cmd
+npm install -g pm2
+pm2 start ecosystem.config.cjs
+pm2 save
+```
+
+O agente roda em **http://127.0.0.1:3233** e é acessível apenas localmente.
 
 ---
 
@@ -42,89 +101,99 @@ Projeto semelhante ao [app.logzz.com.br](https://app.logzz.com.br/) com:
 org-raspy-wildflower-24837020
 ```
 
-### Como criar o banco no Neon
+### Como criar o banco
 
-1. Acesse https://neon.com e faça login na sua organização `org-raspy-wildflower-24837020`
-2. Clique em **"New Project"**
-3. Nome do projeto: `logzz-db`
-4. Após criar, vá em **SQL Editor**
-5. Copie e cole todo o conteúdo do arquivo `db/schema.sql` e execute
-6. Copie a **Connection String** (exemplo: `postgresql://user:pass@ep-xxx.aws.neon.tech/dbname?sslmode=require`)
+1. Acesse https://neon.com e faça login na organização `org-raspy-wildflower-24837020`
+2. Clique em **"New Project"** → nome: `logzz-db`
+3. Vá em **SQL Editor** e execute o conteúdo de `src/lib/neon.ts` (constante `NEON_SCHEMA`)
+4. Copie a **Connection String** e preencha em `.env`:
+   ```
+   VITE_NEON_CONNECTION_STRING=postgresql://usuario:senha@ep-xxx.aws.neon.tech/dbname?sslmode=require
+   ```
 
-### Arquivo de Schema
-O arquivo `db/schema.sql` contém todas as tabelas:
+### Tabelas criadas pelo schema
 - `usuarios` — produtores, fornecedores, afiliados, admin
 - `produtos` — catálogo de produtos
 - `links_afiliado` — rastreamento de links de afiliado
 - `vendas` — registros de vendas
 - `comissoes` — comissões pagas a afiliados
 
-### Conectar ao sistema
-
-No arquivo `js/config.js`, preencha:
-```javascript
-neon: {
-    connectionString: 'postgresql://SUA_CONNECTION_STRING_AQUI',
-    databaseName: 'logzz',
-    sslmode: 'require'
-}
-```
-
-> ⚠️ **Nota de segurança:** GitHub Pages é estático (apenas HTML/JS). Para conectar diretamente ao Neon, você precisa de um pequeno backend (Node.js/Python) que faça a ponte entre o frontend e o banco. O sistema funciona em modo demo com `localStorage` enquanto o backend não estiver configurado.
-
 ---
 
 ## 🔑 Parte 03 — API Logzz.com.br
 
-### Chave já configurada
-
-A API Key foi adicionada ao arquivo `js/config.js`:
+A chave já está configurada em `src/lib/api.ts` e `.env.example`:
 
 ```
 API Key: 257218|mleurLG8YOYfRolBc8nPcCUbEsNrdEHhL04fqNqX4b03b333
 URL Base: https://api.logzz.com.br/v1
 ```
 
-### Como usar
-
-O arquivo `js/api.js` contém a classe `LogzzAPI` com métodos para:
-- `listarProdutos()` — listar produtos da Logzz
-- `obterProduto(id)` — obter produto por ID
-- `criarProduto(produto)` — criar produto na Logzz
-- `atualizarProduto(id, produto)` — atualizar produto
-- `obterComissoes(afiliadoId)` — obter comissões de um afiliado
-
-> ⚠️ **Segurança:** Esta chave foi compartilhada no chat. Recomendo que você gere uma nova chave em https://app.logzz.com.br → Configurações → API e atualize o arquivo `js/config.js`.
+> ⚠️ **Segurança:** Esta chave foi exposta no chat. Recomendo gerar uma nova em https://app.logzz.com.br → Configurações → API e atualizar o arquivo `src/lib/api.ts` e `.env`.
 
 ---
 
-## 🛠️ Parte 04 — Site Completo de Vendas
+## 🖥️ Parte 04 — Site Completo de Vendas
 
-### Funcionalidades implementadas
+### Páginas disponíveis
 
-| Módulo | Funcionalidades |
-|--------|-----------------|
-| **Autenticação** | Login, cadastro, logout, sessão persistente |
-| **Usuários** | Admin, Produtor, Fornecedor, Afiliado |
-| **Produtos** | Cadastro, listagem, estoque, categoria, comissão |
-| **Afiliados** | Links de rastreamento, cliques, vendas, comissões |
-| **Dashboard** | Estatísticas, vendas recentes, links, produtos |
-| **Vendas** | Registro de vendas, comissões automáticas, status |
+| Página | Caminho | Descrição |
+|--------|---------|-----------|
+| Dashboard | `/dashboard` | Estatísticas, vendas recentes, ações rápidas |
+| Produtos | `/produtos` | Catálogo e cadastro de produtos |
+| Afiliados | `/afiliados` | Links de rastreamento e comissões |
+| Admin | `/admin` | Configurações e botão Deploy |
+| Login | `/login` | Entrar no sistema |
+| Cadastro | `/cadastro` | Criar nova conta |
 
-### Usuários de demonstração
+### Usuário de demonstração
 
 | Tipo | E-mail | Senha |
 |------|--------|-------|
 | Admin | admin@logzz01.com | admin123 |
 
-### Fluxo do sistema
+### Funcionalidades
 
-1. **Usuário se cadastra** como Afiliado, Produtor ou Fornecedor
-2. **Produtor cadastra produtos** com preço, estoque e % de comissão
-3. **Afiliado gera link** de rastreamento para cada produto
-4. **Cliente acessa o link** e compra o produto
-5. **Venda é registrada** com comissão automática para o afiliado
-6. **Dashboard mostra** estatísticas e relatórios
+- ✅ Login/Cadastro com tipos de usuário (admin, produtor, fornecedor, afiliado)
+- ✅ Cadastro de produtos com preço, estoque, categoria, comissão
+- ✅ Links de afiliado com rastreamento de cliques e vendas
+- ✅ Dashboard com estatísticas em tempo real
+- ✅ Área admin com configurações (Neon, API Logzz, GitHub Token)
+- ✅ Botão Deploy que faz `git add`, `commit` e `push` automaticamente
+- ✅ Integração preparada para API Logzz.com.br
+- ✅ Schema SQL pronto para Neon
+
+---
+
+## 🔐 Segurança
+
+| Item | Local | Status |
+|------|-------|--------|
+| GitHub Token | `.deploy-token` (gerado automaticamente) | ⚠️ Não sobe no Git |
+| Neon Connection String | `.env` | ⚠️ Não sobe no Git |
+| API Key Logzz | `.env` e `src/lib/api.ts` | ⚠️ Gere uma nova chave |
+| `.env` | `.gitignore` | ✅ Ignorado pelo Git |
+
+### Gerar novo GitHub Token
+1. Acesse https://github.com/settings/tokens
+2. Gere um Fine-grained token com escopos `repo` e `workflow`
+3. Salve no painel Admin do Logzz ou use no terminal para `git push`
+
+---
+
+## 📦 Deploy para Produção (GitHub Pages)
+
+Após fazer alterações no código:
+
+```cmd
+git add .
+git commit -m "Sua mensagem"
+git push origin main
+```
+
+O GitHub Actions detecta o push e faz o build automático para GitHub Pages.
+
+Ou use o botão **🚀 Fazer Deploy Agora** no painel `/admin` (requer o Deploy Agent rodando localmente).
 
 ---
 
@@ -132,56 +201,77 @@ O arquivo `js/api.js` contém a classe `LogzzAPI` com métodos para:
 
 ```
 logzz/
-├── index.html                  # Página inicial (landing page)
-├── login.html                  # Página de login
-├── cadastro.html               # Página de cadastro
-├── dashboard.html              # Dashboard do usuário
-├── produtos.html               # Catálogo e cadastro de produtos
-├── afiliados.html              # Gestão de afiliados
-├── cadastro-produto.html       # Cadastro individual de produto
-├── admin.html                  # Área admin (configurações + deploy)
-├── README.md                   # Este arquivo
+├── index.html              # Entry point do Vite
+├── package.json            # Dependências
+├── vite.config.ts          # Config Vite (porta 3232 + proxy /deploy-api)
+├── tailwind.config.ts      # Tailwind CSS
+├── postcss.config.ts       # PostCSS
+├── tsconfig.json           # TypeScript
+├── .env.example            # Exemplo de variáveis de ambiente
+├── .env                    # Suas variáveis (não sobe no Git)
+├── .deploy-token           # Token do deploy agent (não sobe no Git)
+├── .gitignore              # Arquivos ignorados
+├── ecosystem.config.cjs    # PM2 config
+├── scripts/
+│   └── deploy-agent.cjs    # Agente local de deploy (porta 3233)
+├── src/
+│   ├── main.tsx            # Ponto de entrada React
+│   ├── App.tsx             # Roteamento principal
+│   ├── index.css           # Tailwind directives
+│   ├── lib/
+│   │   ├── neon.ts         # Configuração e schema do Neon
+│   │   └── api.ts          # Integração API Logzz
+│   ├── hooks/
+│   │   ├── useAuth.ts      # Autenticação
+│   │   └── useProdutos.ts  # Produtos
+│   ├── components/
+│   │   └── Navbar.tsx      # Navegação
+│   └── pages/
+│       ├── Login.tsx
+│       ├── Cadastro.tsx
+│       ├── Dashboard.tsx
+│       ├── Produtos.tsx
+│       ├── Afiliados.tsx
+│       └── Admin.tsx       # Configurações + Deploy
 ├── db/
-│   └── schema.sql              # SQL para Neon
-├── css/
-│   └── style.css               # Estilos
-└── js/
-    ├── config.js               # Configurações (API Logzz, Neon)
-    ├── api.js                  # Integração API Logzz + Neon
-    ├── auth.js                 # Autenticação
-    └── main.js                 # Lógica principal da aplicação
+│   └── schema.sql          # Schema SQL para Neon (backup)
+└── README.md               # Este arquivo
 ```
 
 ---
 
-## 🚀 Como publicar atualizações
-
-Após fazer alterações no código:
+## 🔧 Comandos úteis
 
 ```cmd
-cd "C:\Dados\OneDrive\Codigo\MeuCodigo\Logzz\Logzz01"
-git add .
-git commit -m "Sua mensagem"
-git push origin main
+# Instalar dependências
+npm install
+
+# Rodar em desenvolvimento (porta 3232)
+npm run dev
+
+# Build para produção
+npm run build
+
+# Iniciar deploy agent
+npm run deploy:agent
+
+# Iniciar com PM2 (ambos: site + agent)
+pm2 start ecosystem.config.cjs
+
+# Ver status PM2
+pm2 list
+
+# Ver logs
+pm2 logs
 ```
-
-O GitHub Actions fará o deploy automático. Ou acesse:
-https://github.com/linkportal/logzz/actions → **Run workflow**
-
----
-
-## 🔐 Segurança
-
-1. **API Key Logzz:** já está em `js/config.js`. Considere gerar uma nova em https://app.logzz.com.br
-2. **Connection String Neon:** não está no código (por segurança). Preencha em `js/config.js` ou use backend
-3. **Token GitHub:** não armazene no código. Use GitHub Secrets
 
 ---
 
 ## ✅ Próximos passos recomendados
 
-1. Acesse o Neon e crie o banco usando `db/schema.sql`
-2. Preencha a Connection String em `js/config.js`
-3. (Opcional) Implante um backend simples para conectar ao Neon
+1. Rode `npm install` e `npm run dev` para testar localmente
+2. Crie o banco no Neon usando o schema em `src/lib/neon.ts`
+3. Preencha a Connection String no `.env`
 4. Gere uma nova API Key do Logzz se desejar
 5. Teste o sistema: cadastre-se, crie produtos, gere links, simule vendas
+6. Use o botão Deploy no admin para publicar alterações
