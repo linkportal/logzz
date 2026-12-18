@@ -46,9 +46,8 @@
             display: flex;
             height: calc(100vh - 52px);
         }
-        /* Menu lateral vertical */
         .sidebar {
-            width: 200px;
+            width: 210px;
             background: #1e293b;
             color: white;
             padding: 1rem 0;
@@ -56,10 +55,10 @@
         }
         .sidebar .nav-item {
             display: block;
-            padding: 0.5rem 1rem;
+            padding: 0.55rem 1rem;
             color: #cbd5e1;
             text-decoration: none;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             border-left: 3px solid transparent;
             transition: all 0.2s;
             white-space: nowrap;
@@ -151,12 +150,17 @@
             border: 1px solid #667eea;
         }
         .btn-outline:hover { background: #667eea; color: white; }
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-danger:hover { background: #dc2626; }
         .form-card {
             background: white;
             padding: 1.5rem;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            max-width: 600px;
+            max-width: 700px;
         }
         .form-group { margin-bottom: 1rem; }
         .form-group label { display: block; margin-bottom: 0.3rem; font-weight: 600; color: #555; font-size: 0.85rem; }
@@ -182,14 +186,39 @@
         .text-center { text-align: center; }
         .text-muted { color: #64748b; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
         @media (max-width: 768px) {
             .layout { flex-direction: column; height: auto; }
             .sidebar { width: 100%; height: auto; padding: 0; }
             .sidebar .nav-item { font-size: 0.8rem; padding: 0.6rem 1rem; }
             .main-content { padding: 1rem; }
-            .grid-2 { grid-template-columns: 1fr; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
             .form-row { grid-template-columns: 1fr; }
         }
+        .sub-tabs {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .sub-tab {
+            padding: 0.5rem 1rem;
+            background: #f1f5f9;
+            color: #64748b;
+            border: none;
+            border-radius: 6px 6px 0 0;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .sub-tab.active {
+            background: #667eea;
+            color: white;
+        }
+        .sub-tab-content {
+            display: none;
+        }
+        .sub-tab-content.active { display: block; }
     </style>
 </head>
 <body>
@@ -206,7 +235,6 @@
     </header>
 
     <div class="layout">
-        <!-- Menu lateral vertical -->
         <aside class="sidebar">
             <nav style="padding:0 0.5rem;">
                 <a href="#" class="nav-item active" onclick="mostrarSecao('dashboard', this)">
@@ -221,11 +249,11 @@
                 <a href="#" class="nav-item" onclick="mostrarSecao('afiliados', this)">
                     <span class="icon">🤝</span>Afiliados
                 </a>
-                <a href="#" class="nav-item" onclick="mostrarSecao('clientes', this)">
-                    <span class="icon">👥</span>Clientes
+                <a href="#" class="nav-item" onclick="mostrarSecao('usuarios', this)">
+                    <span class="icon">👥</span>Usuários
                 </a>
-                <a href="#" class="nav-item" onclick="mostrarSecao('relatorios', this)">
-                    <span class="icon">📈</span>Relatórios
+                <a href="#" class="nav-item" onclick="mostrarSecao('paginavendas', this)">
+                    <span class="icon">🛒</span>Página de Vendas
                 </a>
                 <a href="#" class="nav-item" onclick="mostrarSecao('configuracoes', this)">
                     <span class="icon">⚙️</span>Configurações
@@ -236,10 +264,8 @@
             </nav>
         </aside>
 
-        <!-- Conteúdo principal -->
         <main class="main-content">
 
-            <!-- Dashboard -->
             <section id="secao-dashboard" class="section active">
                 <div class="page-title">Dashboard</div>
                 <div class="stats-grid">
@@ -277,7 +303,6 @@
                 </div>
             </section>
 
-            <!-- Produtos -->
             <section id="secao-produtos" class="section">
                 <div class="page-title">Produtos</div>
                 <button class="btn-action btn-success" onclick="mostrarFormProduto()">+ Novo Produto</button>
@@ -343,7 +368,6 @@
                 </div>
             </section>
 
-            <!-- Vendas -->
             <section id="secao-vendas" class="section">
                 <div class="page-title">Vendas</div>
                 <div class="table-container">
@@ -366,7 +390,6 @@
                 </div>
             </section>
 
-            <!-- Afiliados -->
             <section id="secao-afiliados" class="section">
                 <div class="page-title">Afiliados</div>
                 <div class="table-container">
@@ -386,9 +409,8 @@
                 </div>
             </section>
 
-            <!-- Clientes -->
-            <section id="secao-clientes" class="section">
-                <div class="page-title">Clientes</div>
+            <section id="secao-usuarios" class="section">
+                <div class="page-title">Usuários</div>
                 <div class="table-container">
                     <table>
                         <thead>
@@ -400,80 +422,154 @@
                                 <th>Status</th>
                             </tr>
                         </thead>
-                        <tbody id="tabela-clientes"></tbody>
+                        <tbody id="tabela-usuarios"></tbody>
                     </table>
                 </div>
             </section>
 
-            <!-- Relatórios -->
-            <section id="secao-relatorios" class="section">
-                <div class="page-title">Relatórios</div>
-                <div class="grid-2">
-                    <div class="form-card">
-                        <div class="page-title" style="margin-bottom:0.5rem;">Vendas por Período</div>
-                        <p class="text-muted" style="margin-bottom:0.75rem;">Selecione o período para gerar relatório.</p>
-                        <div class="form-group" style="margin-bottom:0.75rem;">
-                            <input type="date" id="data-inicio">
-                        </div>
-                        <div class="form-group" style="margin-bottom:0.75rem;">
-                            <input type="date" id="data-fim">
-                        </div>
-                        <button class="btn-action btn-success" style="width:100%;">Gerar Relatório</button>
-                    </div>
-                    <div class="form-card">
-                        <div class="page-title" style="margin-bottom:0.5rem;">Comissões por Afiliado</div>
-                        <p class="text-muted" style="margin-bottom:0.75rem;">Veja quais afiliados geraram mais comissões.</p>
-                        <div id="relatorio-comissoes" class="text-muted">Carregando dados...</div>
-                    </div>
+            <section id="secao-paginavendas" class="section">
+                <div class="page-title">Página de Vendas</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Preço</th>
+                                <th>Link Afiliado</th>
+                                <th>Status</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-paginavendas"></tbody>
+                    </table>
                 </div>
             </section>
 
-            <!-- Configurações -->
             <section id="secao-configuracoes" class="section">
-                <div class="page-title">Configurações do Sistema</div>
-                <div class="grid-2">
+                <div class="page-title">Configurações</div>
+
+                <div class="sub-tabs">
+                    <button class="sub-tab active" onclick="mostrarSubAba('empresa', this)">Dados da Empresa</button>
+                    <button class="sub-tab" onclick="mostrarSubAba('api', this)">API Logzz</button>
+                    <button class="sub-tab" onclick="mostrarSubAba('neon', this)">Banco Neon</button>
+                    <button class="sub-tab" onclick="mostrarSubAba('github', this)">GitHub Token</button>
+                </div>
+
+                <div id="sub-empresa" class="sub-tab-content active">
                     <div class="form-card">
-                        <div class="page-title" style="margin-bottom:0.5rem;">Banco de Dados Neon</div>
-                        <p class="text-muted" style="margin-bottom:0.75rem;">Configure a connection string do seu banco Neon.</p>
-                        <form id="form-neon">
-                            <div class="form-group">
-                                <label>Connection String</label>
-                                <input type="text" id="neon-conn" placeholder="postgresql://usuario:senha@host/dbname?sslmode=require">
+                        <div class="page-title" style="margin-bottom:0.5rem;">Dados da Empresa</div>
+                        <form id="form-empresa">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nome da Empresa</label>
+                                    <input type="text" id="emp-nome" value="Logzz01">
+                                </div>
+                                <div class="form-group">
+                                    <label>CNPJ</label>
+                                    <input type="text" id="emp-cnpj" placeholder="00.000.000/0001-00">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>E-mail de Contato</label>
+                                    <input type="email" id="emp-email" placeholder="contato@empresa.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Telefone</label>
+                                    <input type="tel" id="emp-telefone" placeholder="(11) 99999-9999">
+                                </div>
                             </div>
                             <div class="form-group">
-                                <label>Nome do Banco</label>
-                                <input type="text" id="neon-db" value="logzz">
+                                <label>Endereço</label>
+                                <input type="text" id="emp-endereco" placeholder="Rua, número, cidade, estado">
                             </div>
-                            <button type="submit" class="btn-action btn-success">Salvar Neon</button>
+                            <div class="form-group">
+                                <label>Website</label>
+                                <input type="url" id="emp-website" placeholder="https://www.empresa.com.br">
+                            </div>
+                            <button type="submit" class="btn-action btn-success">Salvar Dados da Empresa</button>
                         </form>
                     </div>
+                </div>
+
+                <div id="sub-api" class="sub-tab-content">
                     <div class="form-card">
                         <div class="page-title" style="margin-bottom:0.5rem;">API Logzz.com.br</div>
-                        <p class="text-muted" style="margin-bottom:0.75rem;">Configure a integração com a API do Logzz.</p>
-                        <form id="form-logzz">
+                        <p class="text-muted" style="margin-bottom:0.75rem;">Configure a integração com a API oficial do Logzz.</p>
+                        <form id="form-api-logzz">
                             <div class="form-group">
                                 <label>API Key</label>
-                                <input type="text" id="logzz-key" value="257218|mleurLG8YOYfRolBc8nPcCUbEsNrdEHhL04fqNqX4b03b333">
+                                <input type="text" id="api-logzz-key" placeholder="Cole sua API Key do Logzz">
+                                <span style="font-size:0.75rem;color:#64748b;">Obtenha em: app.logzz.com.br → Configurações → API</span>
                             </div>
                             <div class="form-group">
                                 <label>URL Base da API</label>
-                                <input type="url" id="logzz-url" value="https://api.logzz.com.br/v1">
+                                <input type="url" id="api-logzz-url" value="https://api.logzz.com.br/v1">
+                            </div>
+                            <div class="alert alert-info" style="margin-top:1rem; font-size:0.8rem;">
+                                💡 Acesse https://app.logzz.com.br → Configurações → API para gerenciar sua chave.
                             </div>
                             <button type="submit" class="btn-action btn-success">Salvar API Logzz</button>
                         </form>
                     </div>
                 </div>
+
+                <div id="sub-neon" class="sub-tab-content">
+                    <div class="form-card">
+                        <div class="page-title" style="margin-bottom:0.5rem;">Banco de Dados Neon</div>
+                        <p class="text-muted" style="margin-bottom:0.75rem;">Configure a connection string do seu banco Neon (PostgreSQL).</p>
+                        <form id="form-neon">
+                            <div class="form-group">
+                                <label>Connection String</label>
+                                <input type="text" id="neon-conn" placeholder="postgresql://usuario:senha@ep-xxx.aws.neon.tech/dbname?sslmode=require">
+                                <span style="font-size:0.75rem;color:#64748b;">Obtenha no Neon Console → Seu projeto → Connection string</span>
+                            </div>
+                            <div class="form-group">
+                                <label>Nome do Banco de Dados</label>
+                                <input type="text" id="neon-db" value="logzz">
+                            </div>
+                            <div class="form-group">
+                                <label>ID da Organização Neon</label>
+                                <input type="text" id="neon-org" value="org-raspy-wildflower-24837020">
+                                <span style="font-size:0.75rem;color:#64748b;">ID da sua organização no Neon.</span>
+                            </div>
+                            <div class="form-group">
+                                <label>API Key do Neon</label>
+                                <input type="text" id="neon-api-key" placeholder="Cole sua API Key do Neon">
+                                <span style="font-size:0.75rem;color:#64748b;">Obtenha em: neon.com → Settings → API Keys</span>
+                            </div>
+                            <button type="submit" class="btn-action btn-success">Salvar Configuração Neon</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="sub-github" class="sub-tab-content">
+                    <div class="form-card">
+                        <div class="page-title" style="margin-bottom:0.5rem;">GitHub Token</div>
+                        <p class="text-muted" style="margin-bottom:0.75rem;">Token necessário para deploy automático e backup via GitHub Actions.</p>
+                        <form id="form-github">
+                            <div class="form-group">
+                                <label>Personal Access Token (PAT)</label>
+                                <input type="password" id="github-token" placeholder="ghp_...">
+                                <span style="font-size:0.75rem;color:#64748b;">Gerado em: github.com → Settings → Developer settings → Personal access tokens (escopos: repo, workflow)</span>
+                            </div>
+                            <div class="alert alert-warning" style="margin-top:1rem; font-size:0.8rem;">
+                                ⚠️ Nunca compartilhe este token. Ele é salvo apenas no seu navegador (localStorage).
+                            </div>
+                            <button type="submit" class="btn-action btn-success">Salvar Token GitHub</button>
+                        </form>
+                    </div>
+                </div>
             </section>
 
-            <!-- Admin (Deploy + Backup) -->
             <section id="secao-admin" class="section">
                 <div class="page-title">Administração — Deploy e Backup</div>
-                <div class="grid-2">
+                <div class="grid-3">
                     <div class="form-card" style="border-left: 3px solid #10b981;">
                         <div class="page-title" style="color:#10b981; margin-bottom:0.5rem;">🚀 Deploy no GitHub Pages</div>
                         <p class="text-muted" style="margin-bottom:0.75rem;">Publique o código deste repositório no GitHub Pages automaticamente.</p>
                         <div class="alert alert-info" style="margin-bottom:0.75rem; font-size:0.8rem;">
-                            ⚠️ Configure seu GitHub Personal Access Token nas Configurações acima.
+                            ⚠️ Configure o GitHub Token na aba Configurações → GitHub Token.
                         </div>
                         <button class="btn-action btn-success" onclick="fazerDeploy()" style="width:100%; padding: 0.75rem; font-size: 0.9rem;">
                             Fazer Deploy Agora
@@ -499,14 +595,16 @@
                         <div id="msg-backup-banco" style="margin-top:0.5rem;"></div>
                     </div>
 
-                    <div class="form-card">
+                    <div class="form-card" style="grid-column: 1 / -1;">
                         <div class="page-title" style="margin-bottom:0.5rem;">ℹ️ Informações do Sistema</div>
                         <ul style="list-style:none; padding:0; font-size:0.85rem;">
                             <li style="margin-bottom:0.3rem;"><strong>Versão:</strong> 1.0.0</li>
                             <li style="margin-bottom:0.3rem;"><strong>Banco:</strong> Neon PostgreSQL</li>
-                            <li style="margin-bottom:0.3rem;"><strong>API Logzz:</strong> Configurada</li>
+                            <li style="margin-bottom:0.3rem;"><strong>API Logzz:</strong> Configure nas Configurações</li>
                             <li style="margin-bottom:0.3rem;"><strong>Deploy:</strong> GitHub Pages</li>
                             <li style="margin-bottom:0.3rem;"><strong>GitHub:</strong> linkportal/logzz</li>
+                            <li style="margin-bottom:0.3rem;"><strong>Backup Local:</strong> C:\Dados\OneDrive\Codigo\MeuCodigo\Logzz\Logzz01\_Bak</li>
+                            <li style="margin-bottom:0.3rem;"><strong>Backup Web:</strong> GitHub (pasta backups/)</li>
                         </ul>
                     </div>
                 </div>
@@ -516,11 +614,22 @@
     </div>
 
     <script>
-        // Dados simulados
-        let usuarios = JSON.parse(localStorage.getItem('logzz_usuarios') || '[]');
-        let produtos = JSON.parse(localStorage.getItem('logzz_produtos') || '[]');
-        let vendas = JSON.parse(localStorage.getItem('logzz_vendas') || '[]');
-        let links = JSON.parse(localStorage.getItem('logzz_links') || '[]');
+        function carregarDados() {
+            return {
+                usuarios: JSON.parse(localStorage.getItem('logzz_usuarios') || '[]'),
+                produtos: JSON.parse(localStorage.getItem('logzz_produtos') || '[]'),
+                vendas: JSON.parse(localStorage.getItem('logzz_vendas') || '[]'),
+                links: JSON.parse(localStorage.getItem('logzz_links') || '[]'),
+                empresa: JSON.parse(localStorage.getItem('logzz_empresa') || '{}'),
+                neon: JSON.parse(localStorage.getItem('logzz_neon') || '{}'),
+                apiLogzz: JSON.parse(localStorage.getItem('logzz_apiLogzz') || '{}'),
+                githubToken: localStorage.getItem('logzz_github_token') || ''
+            };
+        }
+
+        function salvarDados(chave, valor) {
+            localStorage.setItem(chave, JSON.stringify(valor));
+        }
 
         const usuarioLogado = JSON.parse(localStorage.getItem('logzz_usuario') || '{}');
 
@@ -541,27 +650,32 @@
             document.querySelectorAll('.nav-item').forEach(p => p.classList.remove('active'));
             document.getElementById('secao-' + id).classList.add('active');
             if (elemento) elemento.classList.add('active');
-
             if (id === 'dashboard') carregarDashboard();
             if (id === 'produtos') carregarProdutos();
             if (id === 'vendas') carregarVendas();
             if (id === 'afiliados') carregarAfiliados();
-            if (id === 'clientes') carregarClientes();
+            if (id === 'usuarios') carregarUsuarios();
+            if (id === 'paginavendas') carregarPaginaVendas();
+        }
+
+        function mostrarSubAba(aba, elemento) {
+            document.querySelectorAll('.sub-tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('sub-' + aba).classList.add('active');
+            if (elemento) elemento.classList.add('active');
         }
 
         function carregarDashboard() {
+            const dados = carregarDados();
             const vendasUsuario = usuarioLogado.tipo === 'admin'
-                ? vendas
-                : vendas.filter(v => v.afiliadoId === usuarioLogado.id || v.produtorId === usuarioLogado.id);
-
+                ? dados.vendas
+                : dados.vendas.filter(v => v.afiliadoId === usuarioLogado.id || v.produtorId === usuarioLogado.id);
             const totalVendas = vendasUsuario.reduce((sum, v) => sum + parseFloat(v.valor || 0), 0);
             const totalComissoes = vendasUsuario.reduce((sum, v) => sum + parseFloat(v.comissao || 0), 0);
-
             document.getElementById('stat-vendas').textContent = 'R$ ' + totalVendas.toFixed(2);
             document.getElementById('stat-comissoes').textContent = 'R$ ' + totalComissoes.toFixed(2);
-            document.getElementById('stat-produtos').textContent = produtos.length;
-            document.getElementById('stat-clicks').textContent = links.reduce((s, l) => s + l.cliques, 0);
-
+            document.getElementById('stat-produtos').textContent = dados.produtos.length;
+            document.getElementById('stat-clicks').textContent = dados.links.reduce((s, l) => s + l.cliques, 0);
             const tbody = document.getElementById('tabela-vendas');
             tbody.innerHTML = vendasUsuario.slice(0, 5).map(v => `
                 <tr>
@@ -576,8 +690,9 @@
         }
 
         function carregarProdutos() {
+            const dados = carregarDados();
             const tbody = document.getElementById('tabela-produtos');
-            tbody.innerHTML = produtos.map(p => `
+            tbody.innerHTML = dados.produtos.map(p => `
                 <tr>
                     <td>${p.nome}</td>
                     <td>R$ ${parseFloat(p.preco || 0).toFixed(2)}</td>
@@ -587,14 +702,25 @@
                     <td><span class="badge badge-aprovado">${p.ativo ? 'Ativo' : 'Inativo'}</span></td>
                     <td>
                         <button class="btn-action btn-outline" style="padding:0.3rem 0.6rem; font-size:0.75rem;">Editar</button>
+                        <button class="btn-action btn-danger" style="padding:0.3rem 0.6rem; font-size:0.75rem; margin-left:0.3rem;" onclick="excluirProduto('${p.id}')">Excluir</button>
                     </td>
                 </tr>
-            `).join('') || '<tr><td colspan="7" style="text-align:center; color:#64748b;">Nenhum produto cadastrado</td></tr>';
+            `).join('') || '<tr><td colspan="8" style="text-align:center; color:#64748b;">Nenhum produto cadastrado</td></tr>';
+        }
+
+        function excluirProduto(id) {
+            if (!confirm('Tem certeza que deseja excluir este produto?')) return;
+            const dados = carregarDados();
+            dados.produtos = dados.produtos.filter(p => p.id !== id);
+            salvarDados('logzz_produtos', dados.produtos);
+            carregarProdutos();
+            carregarDashboard();
         }
 
         function carregarVendas() {
+            const dados = carregarDados();
             const tbody = document.getElementById('tabela-todas-vendas');
-            tbody.innerHTML = vendas.map(v => `
+            tbody.innerHTML = dados.vendas.map(v => `
                 <tr>
                     <td>#${v.id}</td>
                     <td>${v.clienteNome || 'Cliente'}</td>
@@ -612,8 +738,9 @@
         }
 
         function carregarAfiliados() {
+            const dados = carregarDados();
             const tbody = document.getElementById('tabela-links');
-            tbody.innerHTML = links.map(l => `
+            tbody.innerHTML = dados.links.map(l => `
                 <tr>
                     <td><code style="font-size:0.75rem;">${l.codigo}</code></td>
                     <td>${l.produtoNome || 'Produto'}</td>
@@ -625,15 +752,32 @@
             `).join('') || '<tr><td colspan="6" style="text-align:center; color:#64748b;">Nenhum link de afiliado</td></tr>';
         }
 
-        function carregarClientes() {
-            const tbody = document.getElementById('tabela-clientes');
-            tbody.innerHTML = usuarios.map(u => `
+        function carregarUsuarios() {
+            const dados = carregarDados();
+            const tbody = document.getElementById('tabela-usuarios');
+            tbody.innerHTML = dados.usuarios.map(u => `
                 <tr>
                     <td>${u.nome}</td>
                     <td>${u.email}</td>
                     <td><span class="badge badge-${u.tipo === 'admin' ? 'aprovado' : 'pendente'}">${u.tipo}</span></td>
                     <td>${new Date(u.criadoEm).toLocaleDateString('pt-BR')}</td>
                     <td><span class="badge badge-aprovado">${u.ativo ? 'Ativo' : 'Inativo'}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function carregarPaginaVendas() {
+            const dados = carregarDados();
+            const tbody = document.getElementById('tabela-paginavendas');
+            tbody.innerHTML = dados.produtos.map(p => `
+                <tr>
+                    <td>${p.nome}</td>
+                    <td>R$ ${parseFloat(p.preco || 0).toFixed(2)}</td>
+                    <td><input type="text" value="${window.location.origin}/produtos.html?id=${p.id}" readonly style="width:150px; padding:0.3rem; border:1px solid #cbd5e1; border-radius:4px; font-size:0.75rem;"></td>
+                    <td><span class="badge badge-aprovado">${p.ativo ? 'Ativo' : 'Inativo'}</span></td>
+                    <td>
+                        <button class="btn-action btn-success" style="padding:0.3rem 0.6rem; font-size:0.75rem;">Ver</button>
+                    </td>
                 </tr>
             `).join('');
         }
@@ -649,6 +793,7 @@
 
         document.getElementById('produto-form').onsubmit = function(e) {
             e.preventDefault();
+            const dados = carregarDados();
             const produto = {
                 id: Date.now().toString(),
                 nome: document.getElementById('prod-nome').value,
@@ -663,8 +808,8 @@
                 ativo: true,
                 criadoEm: new Date().toISOString()
             };
-            produtos.push(produto);
-            localStorage.setItem('logzz_produtos', JSON.stringify(produtos));
+            dados.produtos.push(produto);
+            salvarDados('logzz_produtos', dados.produtos);
             document.getElementById('produto-form').reset();
             esconderFormProduto();
             document.getElementById('msg-produto-sucesso').style.display = 'block';
@@ -673,22 +818,50 @@
             carregarDashboard();
         };
 
-        document.getElementById('form-neon').onsubmit = function(e) {
+        document.getElementById('form-empresa').onsubmit = function(e) {
             e.preventDefault();
-            const conn = document.getElementById('neon-conn').value;
-            const db = document.getElementById('neon-db').value;
-            localStorage.setItem('logzz_neon_conn', conn);
-            localStorage.setItem('logzz_neon_db', db);
-            alert('Configuração do Neon salva!');
+            const empresa = {
+                nome: document.getElementById('emp-nome').value,
+                cnpj: document.getElementById('emp-cnpj').value,
+                email: document.getElementById('emp-email').value,
+                telefone: document.getElementById('emp-telefone').value,
+                endereco: document.getElementById('emp-endereco').value,
+                website: document.getElementById('emp-website').value,
+                atualizadoEm: new Date().toISOString()
+            };
+            salvarDados('logzz_empresa', empresa);
+            alert('Dados da empresa salvos com sucesso!');
         };
 
-        document.getElementById('form-logzz').onsubmit = function(e) {
+        document.getElementById('form-api-logzz').onsubmit = function(e) {
             e.preventDefault();
-            const key = document.getElementById('logzz-key').value;
-            const url = document.getElementById('logzz-url').value;
-            localStorage.setItem('logzz_api_key', key);
-            localStorage.setItem('logzz_api_url', url);
-            alert('Configuração da API Logzz salva!');
+            const api = {
+                key: document.getElementById('api-logzz-key').value,
+                url: document.getElementById('api-logzz-url').value,
+                atualizadoEm: new Date().toISOString()
+            };
+            salvarDados('logzz_apiLogzz', api);
+            alert('API Logzz salva com sucesso!');
+        };
+
+        document.getElementById('form-neon').onsubmit = function(e) {
+            e.preventDefault();
+            const neon = {
+                conn: document.getElementById('neon-conn').value,
+                db: document.getElementById('neon-db').value,
+                org: document.getElementById('neon-org').value,
+                apiKey: document.getElementById('neon-api-key').value,
+                atualizadoEm: new Date().toISOString()
+            };
+            salvarDados('logzz_neon', neon);
+            alert('Configuração do Neon salva com sucesso!');
+        };
+
+        document.getElementById('form-github').onsubmit = function(e) {
+            e.preventDefault();
+            const token = document.getElementById('github-token').value;
+            salvarDados('logzz_github_token', token);
+            alert('Token do GitHub salvo com sucesso!');
         };
 
         async function fazerDeploy() {
@@ -697,7 +870,8 @@
             msg.className = 'alert alert-info';
             msg.textContent = 'Iniciando deploy...';
             try {
-                const token = localStorage.getItem('logzz_github_token') || '';
+                const dados = carregarDados();
+                const token = dados.githubToken || '';
                 const resposta = await fetch('/deploy-api/deploy', {
                     method: 'POST',
                     headers: {
@@ -726,7 +900,8 @@
             msg.className = 'alert alert-info';
             msg.textContent = 'Criando backup do código...';
             try {
-                const token = localStorage.getItem('logzz_github_token') || '';
+                const dados = carregarDados();
+                const token = dados.githubToken || '';
                 const resposta = await fetch('/backup-api/backup/codigo/criar', {
                     method: 'POST',
                     headers: { 'x-deploy-token': token }
@@ -751,7 +926,8 @@
             msg.className = 'alert alert-info';
             msg.textContent = 'Criando backup do banco...';
             try {
-                const token = localStorage.getItem('logzz_github_token') || '';
+                const dados = carregarDados();
+                const token = dados.githubToken || '';
                 const resposta = await fetch('/backup-api/backup/banco/criar', {
                     method: 'POST',
                     headers: { 'x-deploy-token': token }
@@ -770,7 +946,25 @@
             }
         }
 
+        function preencherCamposSalvos() {
+            const dados = carregarDados();
+            if (dados.empresa.nome) document.getElementById('emp-nome').value = dados.empresa.nome;
+            if (dados.empresa.cnpj) document.getElementById('emp-cnpj').value = dados.empresa.cnpj;
+            if (dados.empresa.email) document.getElementById('emp-email').value = dados.empresa.email;
+            if (dados.empresa.telefone) document.getElementById('emp-telefone').value = dados.empresa.telefone;
+            if (dados.empresa.endereco) document.getElementById('emp-endereco').value = dados.empresa.endereco;
+            if (dados.empresa.website) document.getElementById('emp-website').value = dados.empresa.website;
+            if (dados.apiLogzz.key) document.getElementById('api-logzz-key').value = dados.apiLogzz.key;
+            if (dados.apiLogzz.url) document.getElementById('api-logzz-url').value = dados.apiLogzz.url;
+            if (dados.neon.conn) document.getElementById('neon-conn').value = dados.neon.conn;
+            if (dados.neon.db) document.getElementById('neon-db').value = dados.neon.db;
+            if (dados.neon.org) document.getElementById('neon-org').value = dados.neon.org;
+            if (dados.neon.apiKey) document.getElementById('neon-api-key').value = dados.neon.apiKey;
+            if (dados.githubToken) document.getElementById('github-token').value = dados.githubToken;
+        }
+
         carregarDashboard();
+        preencherCamposSalvos();
     </script>
 </body>
 </html>
