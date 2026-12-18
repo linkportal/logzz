@@ -32,5 +32,8 @@ Thumbs.db
 # Backups
 backups/
 
+# Backend separado (não segue padrão Motos02)
+backend/
+
 # TypeScript
 *.tsbuildinfo

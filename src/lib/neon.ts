@@ -1,24 +1,32 @@
 // ============================================
-// Logzz01 - Configuração Neon (Banco de Dados)
+// Logzz01 - Configuração Neon (igual ao padrão Supabase do Motos02)
 // ============================================
 
-// ⚠️ IMPORTANTE: Nunca exponha a Connection String do Neon diretamente no frontend.
-// Esta configuração é para referência. Em produção, use um backend (Node.js/Python)
-// ou Supabase Edge Functions para fazer a ponte entre o frontend e o Neon.
+// ⚠️ Preencha com seus dados do Neon Console
+// Acesse: https://neon.com → Seu projeto → Connection string
+// ID da Organização: org-raspy-wildflower-24837020
 
-export interface NeonConfig {
-  connectionString: string;
-  databaseName: string;
-  sslmode: string;
-}
+export const NEON_CONFIG = {
+  // Connection String do Neon (obrigatório para conectar ao banco)
+  connectionString: import.meta.env.VITE_NEON_CONNECTION_STRING || '',
 
-export const NEON_CONFIG: NeonConfig = {
-  connectionString: '', // Preencha no painel Admin ou via .env
-  databaseName: 'logzz',
-  sslmode: 'require',
+  // Nome do banco de dados
+  databaseName: import.meta.env.VITE_NEON_DATABASE_NAME || 'logzz',
+
+  // Modo SSL (obrigatório no Neon)
+  sslmode: import.meta.env.VITE_NEON_SSLMODE || 'require',
+
+  // ID da organização Neon
+  orgId: import.meta.env.VITE_NEON_ORG_ID || 'org-raspy-wildflower-24837020',
+
+  // API Key do Neon (para operações via API)
+  apiKey: import.meta.env.VITE_NEON_API_KEY || '',
 };
 
+// ============================================
 // Schema SQL para criar no Neon SQL Editor
+// Copie e cole este SQL no: Neon Console → Seu projeto → SQL Editor
+// ============================================
 export const NEON_SCHEMA = `
 -- Habilitar extensão UUID
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
@@ -28,7 +36,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     nome VARCHAR(200) NOT NULL,
     email VARCHAR(200) UNIQUE NOT NULL,
-    senha_hash VARCHAR(255) NOT NULL,
+    senha_hash VARCHAR(255),
     tipo VARCHAR(50) NOT NULL CHECK (tipo IN ('produtor','fornecedor','afiliado','admin')),
     cpf_cnpj VARCHAR(20),
     telefone VARCHAR(20),
