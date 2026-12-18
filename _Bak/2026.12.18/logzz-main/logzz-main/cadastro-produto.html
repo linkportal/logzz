@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logzz — Cadastrar Produto</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Logzz<span>01</span></a>
+            <div class="nav-links" id="nav-links"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container" style="max-width: 700px;">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary);">Cadastrar Novo Produto</h2>
+
+            <div id="msg-sucesso" class="alert alert-success d-none"></div>
+            <div id="msg-erro" class="alert alert-error d-none"></div>
+
+            <form id="produto-form">
+                <div class="form-group">
+                    <label for="prod-nome">Nome do Produto</label>
+                    <input type="text" id="prod-nome" class="form-control" placeholder="Ex: Curso Online de Marketing" required>
+                </div>
+                <div class="form-group">
+                    <label for="prod-desc">Descrição</label>
+                    <textarea id="prod-desc" class="form-control" rows="4" placeholder="Descreva seu produto em detalhes" required></textarea>
+                </div>
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="prod-preco">Preço (R$)</label>
+                        <input type="number" id="prod-preco" class="form-control" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-estoque">Estoque</label>
+                        <input type="number" id="prod-estoque" class="form-control" placeholder="0" required>
+                    </div>
+                </div>
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="prod-categoria">Categoria</label>
+                        <input type="text" id="prod-categoria" class="form-control" placeholder="Ex: Cursos, Ebooks, Ferramentas" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-comissao">Comissão para Afiliado (%)</label>
+                        <input type="number" id="prod-comissao" class="form-control" placeholder="10" step="0.1" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="prod-imagem">URL da Imagem</label>
+                    <input type="url" id="prod-imagem" class="form-control" placeholder="https://via.placeholder.com/300x200">
+                    <span class="form-hint">Deixe em branco para usar imagem padrão</span>
+                </div>
+                <button type="submit" class="btn-primary" style="width: auto;">Cadastrar Produto</button>
+                <a href="dashboard.html" class="btn-outline" style="margin-left: 1rem;">Voltar</a>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('produto-form').onsubmit = (e) => {
+            e.preventDefault();
+            const produto = {
+                id: Date.now().toString(),
+                nome: document.getElementById('prod-nome').value,
+                descricao: document.getElementById('prod-desc').value,
+                preco: parseFloat(document.getElementById('prod-preco').value),
+                estoque: parseInt(document.getElementById('prod-estoque').value),
+                categoria: document.getElementById('prod-categoria').value,
+                imagem: document.getElementById('prod-imagem').value || 'https://via.placeholder.com/300x200',
+                comissao_percentual: parseFloat(document.getElementById('prod-comissao').value) || 10,
+                produtor_id: Auth.getUsuario().id,
+                ativo: true,
+                criado_em: new Date().toISOString()
+            };
+
+            const produtos = JSON.parse(localStorage.getItem(`${CONFIG.app.localStoragePrefix}produtos`) || '[]');
+            produtos.push(produto);
+            localStorage.setItem(`${CONFIG.app.localStoragePrefix}produtos`, JSON.stringify(produtos));
+
+            document.getElementById('msg-erro').classList.add('d-none');
+            document.getElementById('msg-sucesso').classList.remove('d-none');
+            document.getElementById('produto-form').reset();
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1500);
+        };
+    </script>
+</body>
+</html>
