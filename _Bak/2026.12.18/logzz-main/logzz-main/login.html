@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logzz — Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo span { font-weight: 800; font-size: 1.5rem; }
+        .logo .prim { color: #667eea; }
+        .logo .seg { color: #764ba2; }
+        h2 { text-align: center; margin-bottom: 1.5rem; color: #333; }
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #555; font-size: 0.95rem; }
+        input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        input:focus { outline: none; border-color: #667eea; }
+        .btn-login {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            padding: 0.875rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-login:hover { background: #5568d3; }
+        .footer-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .footer-link a { color: #667eea; text-decoration: none; font-weight: 600; }
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.25rem;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .alert-error { background: #fee2e2; color: #991b1b; border-left: 4px solid #dc2626; }
+        .usuarios-demo {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="logo">
+            <span class="prim">Logzz</span><span class="seg">01</span>
+        </div>
+        <h2>Entrar no Logzz</h2>
+
+        <div id="msg-erro" class="alert alert-error"></div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="email">E-mail (opcional)</label>
+                <input type="email" id="email" placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label for="senha">Senha (opcional)</label>
+                <input type="password" id="senha" placeholder="Sua senha">
+            </div>
+            <button type="submit" class="btn-login">Entrar</button>
+            <button type="button" class="btn-login" style="background:#10b981; margin-top:0.75rem;" onclick="acessoDireto()">
+                🚀 Acesso Direto (sem senha)
+            </button>
+        </form>
+
+        <div class="footer-link">
+            Não tem conta? <a href="cadastro.html">Cadastre-se grátis</a>
+        </div>
+
+        <div class="usuarios-demo">
+            <p><strong>Usuário de demonstração:</strong></p>
+            <p>Admin: admin@logzz01.com / admin123</p>
+        </div>
+    </div>
+
+    <script>
+        function acessoDireto() {
+            const email = document.getElementById('email').value || 'admin@logzz01.com';
+            localStorage.setItem('logzz_usuario', JSON.stringify({
+                id: 'admin',
+                nome: 'Administrador',
+                email: email,
+                tipo: 'admin'
+            }));
+            window.location.href = 'dashboard.html';
+        }
+
+        document.getElementById('login-form').onsubmit = function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+            const msgErro = document.getElementById('msg-erro');
+
+            // Usuários de demonstração
+            const usuarios = [
+                { email: 'admin@logzz01.com', senha: 'admin123', nome: 'Administrador', tipo: 'admin' },
+                { email: 'produtor@logzz.com', senha: '123456', nome: 'João Produtor', tipo: 'produtor' },
+                { email: 'afiliado@logzz.com', senha: '123456', nome: 'Maria Afiliada', tipo: 'afiliado' },
+                { email: 'fornecedor@logzz.com', senha: '123456', nome: 'Carlos Fornecedor', tipo: 'fornecedor' }
+            ];
+
+            const usuario = usuarios.find(u => u.email === email && u.senha === senha);
+
+            if (!usuario) {
+                msgErro.style.display = 'block';
+                msgErro.textContent = 'E-mail ou senha inválidos';
+                return;
+            }
+
+            // Salvar usuário logado
+            localStorage.setItem('logzz_usuario', JSON.stringify({
+                id: usuario.nome.toLowerCase().replace(' ', '-'),
+                nome: usuario.nome,
+                email: usuario.email,
+                tipo: usuario.tipo
+            }));
+
+            window.location.href = 'dashboard.html';
+        };
+    </script>
+</body>
+</html>

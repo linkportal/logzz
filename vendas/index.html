@@ -1,0 +1,698 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbeador 3 em 1 - SoluÃ§Ã£o Completa de Higiene Masculina</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #e63946;
+    --primary-dark: #c1121f;
+    --accent: #f4a261;
+    --dark: #1d3557;
+    --light: #f8f9fa;
+    --white: #ffffff;
+    --gray: #6c757d;
+    --success: #2a9d8f;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --radius: 12px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: #222;
+    background: var(--light);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+
+  /* ===== Top Bar ===== */
+  .top-bar {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    animation: pulse 2.5s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{opacity:1} 50%{opacity:0.92}
+  }
+  .top-bar b { color: #ffeaa7; }
+
+  /* ===== Header ===== */
+  header {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #eee;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo { font-weight: 800; font-size: 1.5rem; color: var(--dark); display: flex; align-items: center; gap: 8px; }
+  .logo span { color: var(--primary); }
+  nav a { margin-left: 24px; text-decoration: none; color: var(--gray); font-weight: 600; font-size: 0.95rem; }
+  nav a:hover { color: var(--primary); }
+  .btn-whatsapp {
+    background: #25d366;
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px rgba(37,211,102,0.35);
+  }
+  .btn-whatsapp:hover { background: #1eb055; }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: var(--white);
+    padding: 60px 20px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff3cd;
+    color: #856404;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    border: 1px solid #ffeaa7;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+  h1 b { color: var(--primary); }
+  .subhead {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--gray);
+    max-width: 700px;
+    margin: 0 auto 32px;
+    font-weight: 400;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+    max-width: 1050px;
+    margin: 0 auto;
+  }
+  .hero-copy { text-align: left; }
+  .price-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: flex-start;
+    margin: 24px 0 6px;
+  }
+  .price-old {
+    text-decoration: line-through;
+    color: var(--gray);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .price-new {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .price-save {
+    font-size: 0.95rem;
+    color: var(--success);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .cta-primary {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 18px 32px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border-radius: var(--radius);
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 6px 16px rgba(230,57,70,0.35);
+    transition: transform 0.18s, background 0.18s;
+    width: 100%;
+    max-width: 340px;
+  }
+  .cta-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+  .cta-primary:active { transform: translateY(0); }
+  .cta-note {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-top: 10px;
+    display: block;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .product-box {
+    background: var(--light);
+    border: 2px dashed #ccc;
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--gray);
+    font-weight: 700;
+    font-size: 1.05rem;
+    position: relative;
+  }
+  .product-box img { border-radius: var(--radius); box-shadow: var(--shadow); }
+  .product-box.placeholder {
+    background-image: linear-gradient(135deg, #eef2f7 0%, #dde3ec 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-box.placeholder::before {
+    content: "ðŸª’";
+    font-size: 90px;
+    opacity: 0.45;
+  }
+  .trust-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 34px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f1f8ff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #1d64c4;
+    font-weight: 700;
+    border: 1px solid #cde2ff;
+  }
+
+  /* ===== Section ===== */
+  section { padding: 56px 20px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-head { text-align: center; margin-bottom: 40px; }
+  .section-head h2 {
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+  .section-head b { color: var(--primary); }
+  .section-head p { color: var(--gray); font-size: 1.05rem; }
+
+  /* ===== Benefits ===== */
+  .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .benefit-card {
+    background: var(--white);
+    padding: 26px 22px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    text-align: center;
+  }
+  .benefit-icon {
+    font-size: 2.2rem; margin-bottom: 14px; display: block;
+  }
+  .benefit-card h3 { margin-bottom: 10px; color: var(--dark); font-size: 1.15rem; }
+  .benefit-card p { color: var(--gray); font-size: 0.95rem; }
+
+  /* ===== Kit ===== */
+  .kit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .kit-item {
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .kit-item::before { content: "âœ”"; position: absolute; top: 12px; right: 14px; color: var(--success); font-weight: 800; font-size: 1.2rem; }
+  .kit-item .num {
+    display: inline-block; width: 30px; height: 30px; background: var(--primary); color: #fff; border-radius: 50%; font-weight: 800; font-size: 0.9rem; line-height: 30px; margin-bottom: 14px;
+  }
+  .kit-item h4 { margin-bottom: 6px; color: var(--dark); font-size: 1.05rem; }
+  .kit-item p { color: var(--gray); font-size: 0.88rem; }
+
+  /* ===== Offer ===== */
+  .offer {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 40px 24px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(230,57,70,0.3);
+  }
+  .offer h2 { font-size: clamp(1.6rem, 4vw, 2rem); margin-bottom: 10px; font-weight: 800; }
+  .offer p { font-size: 1.05rem; opacity: 0.95; margin-bottom: 24px; }
+  .offer-price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .offer-old { text-decoration: line-through; font-size: 1.5rem; opacity: 0.8; font-weight: 700; }
+  .offer-new { font-size: 3rem; font-weight: 800; color: #ffeaa7; }
+  .offer-save { font-size: 1.1rem; opacity: 0.9; font-weight: 700; margin-top: 4px; }
+  .cta-offer {
+    background: #ffeaa7;
+    color: var(--dark);
+    border: none;
+    padding: 18px 36px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    border-radius: var(--radius);
+    cursor: pointer;
+    margin-top: 18px;
+    box-shadow: 0 6px 16px rgba(255,234,167,0.45);
+    transition: transform 0.18s, background 0.18s;
+    width: 100%;
+    max-width: 400px;
+  }
+  .cta-offer:hover { background: #ffe066; transform: translateY(-2px); }
+  .cta-offer:active { transform: translateY(0); }
+  .countdown {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    opacity: 0.9;
+    font-weight: 700;
+  }
+
+  /* ===== Testimonials ===== */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+  .testimonial {
+    background: var(--white);
+    padding: 26px 22px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    position: relative;
+  }
+  .testimonial::before { content: '"'; font-size: 3rem; color: #ffeaa7; position: absolute; top: 8px; left: 16px; opacity: 0.35; font-family: Georgia, serif; }
+  .stars { color: #f5b301; font-size: 1.1rem; margin-bottom: 10px; letter-spacing: 2px; }
+  .testimonial p { color: #444; font-size: 0.98rem; margin-bottom: 16px; font-style: italic; }
+  .customer { display: flex; align-items: center; gap: 12px; }
+  .customer img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+  .customer-info strong { display: block; color: var(--dark); font-size: 0.95rem; }
+  .customer-info span { color: var(--gray); font-size: 0.82rem; }
+
+  /* ===== Guarantee ===== */
+  .guarantee {
+    background: #f1f8ff;
+    border: 1px solid #cde2ff;
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    margin-top: 10px;
+  }
+  .guarantee h3 { color: #1d64c4; margin-bottom: 8px; font-size: 1.25rem; }
+  .guarantee p { color: #333; font-size: 1rem; }
+
+  /* ===== FAQ ===== */
+  .faq-grid { max-width: 800px; margin: 0 auto; }
+  .faq-item {
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .faq-q {
+    background: #f8f9fa;
+    padding: 18px 22px;
+    font-weight: 700;
+    color: var(--dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+  }
+  .faq-q:hover { background: #eff2f6; }
+  .faq-a {
+    padding: 0 22px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    color: #555;
+    font-size: 0.95rem;
+  }
+  .faq-item.open .faq-a { padding: 16px 22px; max-height: 400px; }
+  .faq-toggle { font-size: 1.4rem; transition: transform 0.3s; }
+  .faq-item.open .faq-toggle { transform: rotate(180deg); }
+
+  /* ===== Sticky CTA Mobile ===== */
+  .sticky-cta {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--white);
+    border-top: 1px solid #eee;
+    padding: 14px 18px 24px;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  }
+  .sticky-cta .price { font-weight: 800; color: var(--primary); font-size: 1.1rem; }
+  .sticky-cta .cta-sticky {
+    background: var(--primary); color: #fff; border: none; padding: 14px;
+    width: 100%; border-radius: 30px; font-weight: 800; font-size: 1rem;
+    cursor: pointer; box-shadow: 0 4px 12px rgba(230,57,70,0.35);
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    background: var(--dark);
+    color: #9fb3d1;
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid #2c4a73;
+  }
+  footer p { opacity: 0.8; font-size: 0.9rem; margin-bottom: 6px; }
+  footer .logo { color: #fff; margin-bottom: 16px; display: inline-block; }
+  .footer-note { font-size: 0.8rem; opacity: 0.6; margin-top: 20px; }
+
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-copy { text-align: center; }
+    .price-row { justify-content: center; }
+    .cta-note, .cta-primary { margin-left: auto; margin-right: auto; }
+    nav { display: none; }
+    .sticky-cta { display: block; }
+    .top-bar { font-size: 0.9rem; padding: 8px 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    ðŸšš <b>Pagamento na entrega mais frete grÃ¡tis hoje</b>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">BARBEADOR<span>3EM1</span></div>
+      <nav>
+        <a href="#beneficios">BenefÃ­cios</a>
+        <a href="#kit">O que vem no Kit</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#oferta">Oferta</a>
+      </nav>
+      <a href="https://wa.me/5511999999999" class="btn-whatsapp" target="_blank">Fale no WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="badge">â±ï¸ Oferta por tempo limitado</div>
+    <h1>Barbeador 3 em 1: <br>a soluÃ§Ã£o completa de higiene masculina em um sÃ³ aparelho</h1>
+    <p class="subhead">Barba, cabelo e nariz aparados com precisÃ£o profissional. CabeÃ§as removÃ­veis e fÃ¡ceis de lavar, uso sem fio e resultado impecÃ¡vel em minutos.</p>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="price-row">
+          <span class="price-old">De R$ 189,00</span>
+          <span class="price-new">por apenas R$ 159,00</span>
+        </div>
+        <p class="price-save">VocÃª economiza R$ 30,00 hoje</p>
+        <button class="cta-primary" onclick="document.getElementById('oferta').scrollIntoView({behavior:'smooth'})">
+          Aproveitar Oferta R$ 159,00
+        </button>
+        <span class="cta-note">âœ“ Pagamento na entrega â€¢ âœ“ Frete grÃ¡tis â€¢ âœ“ 7 dias de garantia</span>
+      </div>
+
+      <div class="product-box" title="Foto do produto">
+        <img src="produto001/imagem01.png" alt="Barbeador 3 em 1 - Kit completo de higiene masculina" style="width:100%;max-width:420px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,0.18);">
+        <div style="position:absolute;top:12px;right:12px;background:rgba(255,255,255,0.9);color:#e63946;padding:6px 10px;border-radius:20px;font-weight:800;font-size:0.85rem;border:1px solid #ffeaa7;">Em Destaque</div>
+      </div>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item">ðŸ”’ Pagamento Seguro na Entrega</div>
+      <div class="trust-item">ðŸšš Frete GrÃ¡tis para todo o Brasil</div>
+      <div class="trust-item">ðŸ›¡ï¸ 7 Dias de Garantia</div>
+    </div>
+  </section>
+
+  <!-- BenefÃ­cios -->
+  <section id="beneficios">
+    <div class="container">
+      <div class="section-head">
+        <h2>Por que o Barbeador 3 em 1 Ã© a <b>melhor escolha</b> para vocÃª</h2>
+        <p>Diferente das mÃ¡quinas comuns, este kit resolve tudo de uma vez sÃ³, com praticidade e economia.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="benefit-icon">ðŸª’</span>
+          <h3>Barba, Cabelo e Nariz</h3>
+          <p>TrÃªs funÃ§Ãµes em um Ãºnico aparelho. VocÃª nÃ£o precisa comprar aparelhos separados.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">ðŸ§¼</span>
+          <h3>CabeÃ§as RemovÃ­veis</h3>
+          <p>Todas as cabeÃ§as sÃ£o fÃ¡ceis de retirar e lavar, garantindo higiene total apÃ³s cada uso.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">ðŸ”‹</span>
+          <p>Sem fio e portÃ¡til. Leve para onde quiser e use a qualquer hora, sem depender de tomada.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">âš¡</span>
+          <p>Motor potente com corte preciso e seguro, ideal para uso diÃ¡rio sem irritar a pele.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">ðŸŽ¯</span>
+          <p>Acabamento profissional em casa. Economize tempo e dinheiro com barbearias e salÃµes.</p>
+        </div>
+        <div class="benefit-card">
+          <span class="benefit-icon">ðŸ“¦</span>
+          <p>Kit completo pronto para presentear. Ideal para namorado, marido, pai ou amigo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kit -->
+  <section id="kit" style="background:var(--white);">
+    <div class="container">
+      <div class="section-head">
+        <h2>O que vem no <b>Kit Completo</b></h2>
+        <p>Tudo o que o homem moderno precisa para manter a higiene em dia.</p>
+      </div>
+      <div class="kit-grid">
+        <div class="kit-item"><div class="num">1</div><h4>Motor Principal</h4><p>Corpo ergonÃ´mico e potente para uso sem fio.</p></div>
+        <div class="kit-item"><div class="num">2</div><h4>CabeÃ§a de Barbeador</h4><p>Barba rente e precisa, com acabamento profissional.</p></div>
+        <div class="kit-item"><div class="num">3</div><h4>CabeÃ§a Aparador de Cabelo</h4><p>Corte e aparagem de cabelos com diferentes tamanhos.</p></div>
+        <div class="kit-item"><div class="num">4</div><h4>CabeÃ§a de Nariz e Ouvido</h4><p>Remove pÃªlos indesejados com seguranÃ§a e precisÃ£o.</p></div>
+        <div class="kit-item"><div class="num">5</div><h4>Cabo de Carregamento</h4><p>Recarregue facilmente e mantenha o aparelho sempre pronto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section id="depoimentos">
+    <div class="container">
+      <div class="section-head">
+        <h2>O que nossos clientes <b>estÃ£o dizendo</b></h2>
+        <p>Reais resultados de homens que confiaram no Barbeador 3 em 1.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <div class="stars">â˜…â˜…â˜…â˜…â˜…</div>
+          <p>"Muito prÃ¡tico! Uso para barba, cabelo e atÃ© o nariz. CabeÃ§as lavÃ¡veis fazem toda a diferenÃ§a na higiene."</p>
+          <div class="customer">
+            <img src="https://i.pravatar.cc/150?u=1" alt="Carlos">
+            <div class="customer-info"><strong>Carlos M.</strong><span>SÃ£o Paulo, SP</span></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">â˜…â˜…â˜…â˜…â˜…</div>
+          <p>"Chegou rÃ¡pido, pagamento na entrega e frete grÃ¡tis. Superou minhas expectativas. Recomendo!"</p>
+          <div class="customer">
+            <img src="https://i.pravatar.cc/150?u=2" alt="Roberto">
+            <div class="customer-info"><strong>Roberto L.</strong><span>Rio de Janeiro, RJ</span></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">â˜…â˜…â˜…â˜…â˜…</div>
+          <p>"Ideal para viagens. Levo na mochila e nÃ£o preciso mais de trÃªs aparelhos diferentes. Top!"</p>
+          <div class="customer">
+            <img src="https://i.pravatar.cc/150?u=3" alt="Fernando">
+            <div class="customer-info"><strong>Fernando T.</strong><span>Belo Horizonte, MG</span></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">â˜…â˜…â˜…â˜…â˜…</div>
+          <p>"Presenteei meu marido e ele amou. FÃ¡cil de usar, corta bem e Ã© simples de limpar."</p>
+          <div class="customer">
+            <img src="https://i.pravatar.cc/150?u=4" alt="Amanda">
+            <div class="customer-info"><strong>Amanda S.</strong><span>Curitiba, PR</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Garantia -->
+  <div class="container">
+    <div class="guarantee">
+      <h3>ðŸ›¡ï¸ 7 Dias de Garantia Incondicional</h3>
+      <p>Compre, use e se nÃ£o estiver satisfeito, devolvemos seu dinheiro sem burocracia.</p>
+    </div>
+  </div>
+
+  <!-- Oferta -->
+  <section id="oferta" class="offer">
+    <div class="container">
+      <h2>Oferta Especial Hoje</h2>
+      <p>Leve o Kit Completo de Higiene Masculina por um preÃ§o imperdÃ­vel.</p>
+      <div class="offer-price">
+        <span class="offer-old">De R$ 189,00</span>
+        <span class="offer-new">por apenas R$ 159,00</span>
+      </div>
+      <p class="offer-save">Economia de R$ 30,00 + Frete GrÃ¡tis</p>
+      <button class="cta-offer" onclick="document.getElementById('oferta').scrollIntoView({behavior:'smooth'}); alert('Redirecionando para o formulÃ¡rio de pedido com pagamento na entrega e frete grÃ¡tis.')">
+        Sim, Quero o Meu Kit por R$ 159,00
+      </button>
+      <div class="countdown">â° Oferta vÃ¡lida por tempo limitado. Garanta o seu agora!</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section style="background:var(--white);">
+    <div class="container">
+      <div class="section-head">
+        <h2>Perguntas <b>Frequentes</b></h2>
+        <p>Tudo o que vocÃª precisa saber antes de comprar.</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-q">Como funciona o pagamento na entrega?<span class="faq-toggle">â–¼</span></div>
+          <div class="faq-a">VocÃª recebe o produto em casa e paga diretamente ao entregador, em dinheiro ou cartÃ£o, conforme a transportadora disponibilizar.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">O frete Ã© realmente grÃ¡tis?<span class="faq-toggle">â–¼</span></div>
+          <div class="faq-a">Sim. Hoje estamos com frete grÃ¡tis para todo o Brasil na compra do Barbeador 3 em 1.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">As cabeÃ§as sÃ£o fÃ¡ceis de lavar?<span class="faq-toggle">â–¼</span></div>
+          <div class="faq-a">Sim. Todas as cabeÃ§as sÃ£o removÃ­veis e podem ser lavadas em Ã¡gua corrente, garantindo higiene completa.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Qual Ã© o prazo de entrega?<span class="faq-toggle">â–¼</span></div>
+          <div class="faq-a">O prazo varia de acordo com a sua regiÃ£o, geralmente entre 5 e 12 dias Ãºteis apÃ³s a confirmaÃ§Ã£o do envio.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Tem garantia?<span class="faq-toggle">â–¼</span></div>
+          <div class="faq-a">Sim. VocÃª tem 7 dias de garantia incondicional. Se nÃ£o gostar, devolvemos seu dinheiro.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Sticky Mobile -->
+  <div class="sticky-cta">
+    <span class="price">por apenas R$ 159,00</span><br>
+    <button class="cta-sticky" onclick="alert('Redirecionando para o checkout com pagamento na entrega e frete grÃ¡tis.')">Comprar Agora</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="logo">BARBEADOR<span>3EM1</span></div>
+    <p>SoluÃ§Ã£o Completa de Higiene Masculina</p>
+    <p>Pagamento na entrega â€¢ Frete grÃ¡tis â€¢ 7 dias de garantia</p>
+
+    <div class="footer-dados" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #2c4a73; text-align: left; max-width: 600px; margin: 24px auto 0;">
+      <p style="font-size: 0.85rem; color: #6c757d; font-weight: 700; margin-bottom: 6px;">DADOS PARA NOTA FISCAL</p>
+      <p style="font-size: 0.82rem; color: #9fb3d1; margin-bottom: 3px;"><strong>RazÃ£o Social:</strong> <span id="dados-razao-social">Sua Empresa Ltda</span></p>
+      <p style="font-size: 0.82rem; color: #9fb3d1; margin-bottom: 3px;"><strong>Nome Fantasia:</strong> <span id="dados-nome-fantasia">Barbeador 3 em 1</span></p>
+      <p style="font-size: 0.82rem; color: #9fb3d1; margin-bottom: 3px;"><strong>CNPJ:</strong> <span id="dados-cnpj">00.000.000/0000-00</span></p>
+      <p style="font-size: 0.82rem; color: #9fb3d1; margin-bottom: 3px;"><strong>EndereÃ§o:</strong> <span id="dados-endereco">Rua das Flores, 123 â€” Centro â€” Sua Cidade/SP â€” CEP: 00000-000</span></p>
+      <p style="font-size: 0.82rem; color: #9fb3d1; margin-bottom: 3px;"><strong>Telefone/WhatsApp:</strong> <span id="dados-telefone">(11) 99999-9999</span></p>
+      <p style="font-size: 0.82rem; color: #9fb3d1; margin-bottom: 0;"><strong>E-mail:</strong> <span id="dados-email">contato@suaempresa.com.br</span></p>
+    </div>
+
+    <div class="footer-note">Â© 2026 Barbeador 3 em 1. Todos os direitos reservados.</div>
+  </footer>
+
+  <script>
+    // FAQ toggle
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        item.classList.toggle('open');
+      });
+    });
+
+    // Countdown simples (exemplo: 7 dias)
+    function updateCountdown() {
+      const end = new Date('Dec 24, 2026 23:59:59').getTime();
+      const now = new Date().getTime();
+      const diff = end - now;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const el = document.querySelector('.countdown');
+      if (el) el.innerHTML = `â° Oferta vÃ¡lida por tempo limitado. Restam ${days > 0 ? days : 0} dias. Garanta o seu agora!`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();\n  </script>\n\n  <!-- Carregar dados da empresa para nota fiscal -->
+    <script>
+      async function carregarDadosEmpresa() {
+        try {
+          const resposta = await fetch('http://192.168.15.10:3232/api/configuracao');
+          const dados = await resposta.json();
+          if (dados.empresa) {
+            const e = dados.empresa;
+            if (e.razao_social) document.getElementById('dados-razao-social').textContent = e.razao_social;
+            if (e.nome_fantasia) document.getElementById('dados-nome-fantasia').textContent = e.nome_fantasia;
+            if (e.cnpj) document.getElementById('dados-cnpj').textContent = e.cnpj;
+            if (e.endereco) document.getElementById('dados-endereco').textContent = e.endereco;
+            if (e.telefone) document.getElementById('dados-telefone').textContent = e.telefone;
+            if (e.email) document.getElementById('dados-email').textContent = e.email;
+          }
+        } catch (err) {
+          console.error('Erro ao carregar dados da empresa:', err);
+        }
+      }
+      carregarDadosEmpresa();
+    </script>
+  </body>
+</html>
+
+
+
+

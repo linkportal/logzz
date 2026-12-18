@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -48,7 +48,7 @@
         }
         /* Menu lateral vertical */
         .sidebar {
-            width: 200px;
+            width: 210px;
             background: #1e293b;
             color: white;
             padding: 1rem 0;
@@ -56,10 +56,10 @@
         }
         .sidebar .nav-item {
             display: block;
-            padding: 0.5rem 1rem;
+            padding: 0.55rem 1rem;
             color: #cbd5e1;
             text-decoration: none;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             border-left: 3px solid transparent;
             transition: all 0.2s;
             white-space: nowrap;
@@ -221,11 +221,11 @@
                 <a href="#" class="nav-item" onclick="mostrarSecao('afiliados', this)">
                     <span class="icon">🤝</span>Afiliados
                 </a>
-                <a href="#" class="nav-item" onclick="mostrarSecao('clientes', this)">
-                    <span class="icon">👥</span>Clientes
+                <a href="#" class="nav-item" onclick="mostrarSecao('usuarios', this)">
+                    <span class="icon">👥</span>Usuários
                 </a>
-                <a href="#" class="nav-item" onclick="mostrarSecao('relatorios', this)">
-                    <span class="icon">📈</span>Relatórios
+                <a href="#" class="nav-item" onclick="mostrarSecao('paginavendas', this)">
+                    <span class="icon">🛒</span>Página de Vendas
                 </a>
                 <a href="#" class="nav-item" onclick="mostrarSecao('configuracoes', this)">
                     <span class="icon">⚙️</span>Configurações
@@ -386,9 +386,9 @@
                 </div>
             </section>
 
-            <!-- Clientes -->
-            <section id="secao-clientes" class="section">
-                <div class="page-title">Clientes</div>
+            <!-- Usuários -->
+            <section id="secao-usuarios" class="section">
+                <div class="page-title">Usuários</div>
                 <div class="table-container">
                     <table>
                         <thead>
@@ -400,7 +400,26 @@
                                 <th>Status</th>
                             </tr>
                         </thead>
-                        <tbody id="tabela-clientes"></tbody>
+                        <tbody id="tabela-usuarios"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Página de Vendas -->
+            <section id="secao-paginavendas" class="section">
+                <div class="page-title">Página de Vendas</div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Preço</th>
+                                <th>Link Afiliado</th>
+                                <th>Status</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-paginavendas"></tbody>
                     </table>
                 </div>
             </section>
@@ -546,7 +565,8 @@
             if (id === 'produtos') carregarProdutos();
             if (id === 'vendas') carregarVendas();
             if (id === 'afiliados') carregarAfiliados();
-            if (id === 'clientes') carregarClientes();
+            if (id === 'usuarios') carregarUsuarios();
+            if (id === 'paginavendas') carregarPaginaVendas();
         }
 
         function carregarDashboard() {
@@ -625,8 +645,8 @@
             `).join('') || '<tr><td colspan="6" style="text-align:center; color:#64748b;">Nenhum link de afiliado</td></tr>';
         }
 
-        function carregarClientes() {
-            const tbody = document.getElementById('tabela-clientes');
+        function carregarUsuarios() {
+            const tbody = document.getElementById('tabela-usuarios');
             tbody.innerHTML = usuarios.map(u => `
                 <tr>
                     <td>${u.nome}</td>
@@ -634,6 +654,21 @@
                     <td><span class="badge badge-${u.tipo === 'admin' ? 'aprovado' : 'pendente'}">${u.tipo}</span></td>
                     <td>${new Date(u.criadoEm).toLocaleDateString('pt-BR')}</td>
                     <td><span class="badge badge-aprovado">${u.ativo ? 'Ativo' : 'Inativo'}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function carregarPaginaVendas() {
+            const tbody = document.getElementById('tabela-paginavendas');
+            tbody.innerHTML = produtos.map(p => `
+                <tr>
+                    <td>${p.nome}</td>
+                    <td>R$ ${parseFloat(p.preco || 0).toFixed(2)}</td>
+                    <td><input type="text" value="${window.location.origin}/produtos.html?id=${p.id}" readonly style="width:150px; padding:0.3rem; border:1px solid #cbd5e1; border-radius:4px; font-size:0.75rem;"></td>
+                    <td><span class="badge badge-aprovado">${p.ativo ? 'Ativo' : 'Inativo'}</span></td>
+                    <td>
+                        <button class="btn-action btn-success" style="padding:0.3rem 0.6rem; font-size:0.75rem;">Ver</button>
+                    </td>
                 </tr>
             `).join('');
         }

@@ -1,0 +1,61 @@
+============================================================
+  LOGZZ01 - Sistema de Afiliados, Produtores e Fornecedores
+============================================================
+
+COMO RODAR O SITE (sem configurar nada):
+
+1. Dê um duplo clique no arquivo: setup.bat
+2. Aguarde a instalação terminar
+3. O site abrirá automaticamente em:
+   http://localhost:3232
+   ou pela rede: http://192.168.15.10:3232
+
+COMO INICIAR TUDO JUNTO (site + deploy + backup):
+
+1. Dê um duplo clique no arquivo: start-all.bat
+2. Isso abre 3 janelas: Site, Deploy Agent, Backup Service
+
+USUÁRIO DE DEMONSTRAÇÃO:
+  E-mail: admin@logzz01.com
+  Senha:  admin123
+
+PÁGINAS DO SISTEMA:
+  /         - Redireciona para o Dashboard
+  /login    - Login
+  /cadastro - Criar conta
+  /dashboard - Dashboard com estatísticas
+  /produtos - Cadastro e listagem de produtos
+  /afiliados - Links de afiliado e comissões
+  /admin    - Configurações, Deploy e Backup
+
+BANCO DE DADOS (Neon):
+  O site funciona em modo demo (dados salvos no navegador)
+  até que você configure a Connection String do Neon.
+  
+  Para conectar ao Neon, edite o arquivo .env e preencha:
+  VITE_NEON_CONNECTION_STRING=sua_connection_string_aqui
+
+  O schema SQL esta em: src/lib/neon.ts
+
+API LOGZZ:
+  Ja configurada no codigo (src/lib/api.ts)
+  Chave: 257218|mleurLG8YOYfRolBc8nPcCUbEsNrdEHhL04fqNqX4b03b333
+
+BACKUP:
+  No painel /admin, aba "Backup", voce pode baixar:
+  - Backup do codigo (ZIP)
+  - Backup do banco (JSON com schema SQL)
+
+GITHUB PAGES:
+  O codigo esta publicado em:
+  https://github.com/linkportal/logzz
+  
+  Site publicado em:
+  https://linkportal.github.io/logzz/
+
+============================================================
+  TECNOLOGIA:
+  React 18 + TypeScript + Vite + Tailwind CSS
+  Banco: Neon (PostgreSQL)
+  Deploy: GitHub Pages + Agente Local (porta 3233)
+============================================================

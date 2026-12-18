@@ -1,37 +1,15 @@
 module.exports = {
-  apps: [
-    {
-      name: 'logzz01',
-      script: 'npm',
-      args: 'run dev',
-      cwd: __dirname,
-      autorestart: true,
-      watch: false,
-      env: {
-        PORT: 3232,
-      },
-    },
-    {
-      name: 'logzz01-deploy-agent',
-      script: 'node',
-      args: 'scripts/deploy-agent.cjs',
-      cwd: __dirname,
-      autorestart: true,
-      watch: false,
-      env: {
-        DEPLOY_PORT: 3233,
-      },
-    },
-    {
-      name: 'logzz01-backup',
-      script: 'node',
-      args: 'scripts/backup.cjs',
-      cwd: __dirname,
-      autorestart: true,
-      watch: false,
-      env: {
-        BACKUP_PORT: 3234,
-      },
-    },
-  ],
+  apps: [{
+    name: 'logzz01',
+    script: './node_modules/vite/bin/vite.js',
+    args: '--host 0.0.0.0 --port 3232',
+    cwd: __dirname,
+    interpreter: 'node',
+    autorestart: true,
+    max_restarts: 10,
+    env: {
+      NODE_ENV: 'production',
+      PORT: 3232
+    }
+  }]
 };
